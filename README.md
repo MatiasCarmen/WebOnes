@@ -1,0 +1,29 @@
+# WebOnes Apocalipsis v0.1.0
+
+Sitio corporativo estático de WebOnes. Diagrama por capas con encendido interactivo, menú adaptable y bloques de servicios.
+
+## Desarrollo local
+
+Entorno de referencia con Node.js 22.22.2 y npm 10.9.7. Desde la raíz del proyecto, ejecutar en orden
+
+```sh
+export ASTRO_TELEMETRY_DISABLED=1
+npm ci
+npm run check
+npm run build
+npm test
+npm run licenses
+npm run preview
+```
+
+Abrir http://127.0.0.1:4321/. Para editar, detener la vista previa y usar `npm run dev`. El portal empresarial aparece como enlace externo. Contacto permite copiar una guía sin recopilar datos.
+
+## Pruebas opcionales
+
+Con la vista previa activa, ejecutar `npm run qa` y `node tests/lab.mjs` desde otra terminal. Requieren Playwright y Chrome externos. Configurar PLAYWRIGHT_PATH con la ruta absoluta al módulo index.mjs y CHROME_PATH con el ejecutable. La prueba de copia usa el portapapeles del navegador de prueba. Las evidencias se generan localmente y no se versionan.
+
+## Alcance de esta edición
+
+La marca aparece como texto y el icono es provisional. Las piezas corporativas de distribución restringida y las imágenes sociales se mantienen fuera del repositorio. La vista previa conserva noindex. No hay flujo de publicación. No habilitar despliegues sin revisión independiente.
+
+[Arquitectura y licencias](docs/Arquitectura.md) · [Registro de dependencias](docs/licencias.tsv)

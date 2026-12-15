@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro'
+import Stack from '../components/Stack.astro'
+import Arrow from '../components/Arrow.astro'
+import {services,solutions} from '../data/site'
+---
+<Base>
+<section class="hero"><div class="wrap split">
+<div class="intro">
+<p class="label">Consultoría tecnológica</p>
+<h1>Ingeniería de<br/> software para<br/> <span>tu empresa.</span></h1>
+<p class="lead">Desarrollamos software a medida, automatizamos procesos y conectamos los sistemas de tu negocio.</p>
+<div class="actions"><a class="button" href="#contacto">Hablemos de tu proyecto <Arrow direction="up"/></a><a class="secondary" href="#servicios">Ver servicios <Arrow direction="down"/></a></div>
+</div>
+<div class="art"><Stack/></div>
+</div></section>
+<section id="servicios" class="light"><div class="wrap section">
+<p class="label">Servicios</p><h2>Lo que hacemos</h2>
+<div class="cards">{services.map(([title,desc,more],i)=><article>
+<svg class="icon" aria-hidden="true" width="42" height="42" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<path d={['M13 12L3 22l10 10m18-20 10 10-10 10M26 6l-8 32','M7 15a16 16 0 0 1 29-2l2 5m0-10v10H28M37 29a16 16 0 0 1-29 2l-2-5m0 10V26h10M18 22l3 3 6-7','M4 6h36v25H4zM22 31v8m-8 0h16M11 24l8-8 6 5 8-9'][i]}/></svg>
+<h3>{title}</h3><p>{desc}</p><details><summary>Ver alcance<span class="sr"> de {title}</span></summary><p>{more}</p></details></article>)}</div>
+</div></section>
+<section id="soluciones" class="white"><div class="wrap section cols">
+<div><p class="label">Soluciones empresariales</p><h2>De la tarea diaria al sistema.</h2><p>Explora cómo se puede organizar cada proceso, desde la solicitud inicial hasta el resultado.</p></div>
+<div class="flows">{solutions.map(([name,desc,steps],i)=><details name="flujo" open={i===0}><summary>{name}</summary><p>{desc}</p><ol>{steps.map(step=><li>{step}</li>)}</ol></details>)}</div>
+</div></section>
+<section id="nosotros"><div class="wrap section cols">
+<div><p class="label">Nosotros</p><h2>WebOnes, desde Perú.</h2></div>
+<div><p>Somos una consultora de ingeniería de sistemas y desarrollo de software. Trabajamos con quienes usan las herramientas a diario para entender dónde se pierde tiempo o información.</p><p>Antes de desarrollar, acordamos qué debe cambiar, cómo probarlo y quién se hará cargo del sistema.</p></div>
+</div></section>
+<section id="contacto" class="light"><div class="wrap section cols">
+<div><p class="label">Contacto</p><h2>Hablemos de tu proyecto.</h2><p>Prepara una solicitud de cotización para compartir con nuestro equipo. El canal comercial está pendiente de confirmación.</p></div>
+<div class="brief"><h3>Guía para tu solicitud</h3><ul id="guia"><li>¿Qué proceso quieres mejorar?</li><li>¿Quién lo utiliza y con qué herramientas?</li><li>¿Qué resultado esperas y para cuándo?</li></ul><button class="button" hidden id="copy">Copiar preguntas</button><span role="status"></span></div>
+</div></section>
+<script>
+ const copy=document.querySelector<HTMLButtonElement>('#copy')!
+ copy.hidden=false
+ copy.onclick=async()=>{
+ const status=document.querySelector('[role=status]')!
+ try{await navigator.clipboard.writeText(Array.from(document.querySelectorAll('#guia li'),li=>li.textContent).join('\n\n'));status.textContent='Preguntas copiadas.'}
+ catch{status.textContent='Selecciona y copia las preguntas manualmente.'}
+ }
+</script>
+</Base>
