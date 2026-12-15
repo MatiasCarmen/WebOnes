@@ -38,9 +38,18 @@ const root=Astro.site!.href
  document.addEventListener('focusin',e=>{if(!(e.target as HTMLElement).closest('header'))toggle(false)})
  const links=Array.from(nav.querySelectorAll('a'))
  function mark(){
- const current=links.filter(a=>(document.querySelector(a.hash)?.getBoundingClientRect().top??Infinity)<=innerHeight*.4).pop()
+ const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-4
+ const current=atEnd?links.at(-1):links.filter(a=>(document.querySelector(a.hash)?.getBoundingClientRect().top??Infinity)<=innerHeight*.4).pop()
  links.forEach(a=>{if(a===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
  }
- if(document.querySelector('#servicios')){mark();addEventListener('scroll',mark,{passive:true})}
+ if(document.querySelector('#servicios')){
+   let queued=false
+   mark()
+   addEventListener('scroll',()=>{
+    if(queued)return
+    queued=true
+    requestAnimationFrame(()=>{queued=false;mark()})
+   },{passive:true})
+ }
 </script>
 </body></html>

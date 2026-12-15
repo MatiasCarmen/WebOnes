@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import {writeFile} from 'node:fs/promises'
 const {chromium}=await import(process.env.PLAYWRIGHT_PATH||'playwright')
 const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/usr/bin/google-chrome'})
-const origin='http://127.0.0.1:4321'
+const origin='http://127.0.0.1:4322'
 const results=[],errors=[]
 try{
 for(const [width,height] of [[1440,960],[390,844],[320,640],[375,812],[768,1024],[1024,768],[1280,800]]){
@@ -29,6 +29,17 @@ for(const [width,height] of [[1440,960],[390,844],[320,640],[375,812],[768,1024]
  if(width===390)await page.screenshot({path:'evidencias/apagado.png'})
  await power.click()
  assert.equal(await power.getAttribute('aria-pressed'),'true')
+ const next=page.getByRole('button',{name:'Propuesta siguiente'})
+ await next.click()
+ assert.equal(await page.textContent('#number'),'02')
+ await page.keyboard.press('ArrowRight')
+ assert.equal(await page.textContent('#number'),'03')
+ assert.equal(await page.evaluate(()=>document.getAnimations().length),0)
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth===innerWidth))
+ await page.keyboard.press('ArrowLeft')
+ assert.equal(await page.textContent('#number'),'02')
+ await page.keyboard.press('ArrowLeft')
+ assert.equal(await page.textContent('#number'),'01')
  if(width<=940){
  await page.click('#menu');await page.keyboard.press('Escape');assert.equal(await page.getAttribute('#menu','aria-expanded'),'false')
  await page.click('#menu')
@@ -47,11 +58,22 @@ for(const [width,height] of [[1440,960],[390,844],[320,640],[375,812],[768,1024]
  assert.equal(await page.textContent('h1'),'Página no encontrada')
  await page.getByRole('link',{name:'Volver al inicio',exact:true}).first().click()
  assert.equal(page.url(),origin+'/')
- results.push({width,height,copy,status:res.status()})
+ results.push({width,height,copy,status:res.status(),reducedMotion:true,carousel:'01–02–03–02–01',toggle:'Space y clic'})
  await page.close()
 }
+const touch=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true})
+await touch.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort())
+await touch.goto(origin)
+const cdp=await touch.context().newCDPSession(touch)
+for(const [type,x] of [['touchStart',315],['touchMove',180],['touchMove',55],['touchEnd',0]]){
+ await cdp.send('Input.dispatchTouchEvent',{type,touchPoints:x?[{x,y:475}]:[]})
+}
+await touch.waitForFunction(()=>document.querySelector('#number').textContent==='02',{},{timeout:4000})
+await touch.waitForTimeout(650)
+await touch.screenshot({path:'evidencias/gesto-movil.png'})
+await touch.close()
 assert.deepEqual(errors,[])
-const data={browser:browser.version(),results,errors}
+const data={browser:browser.version(),results,errors,swipe:'390px 01 → 02'}
 await writeFile('evidencias/navegador.json',JSON.stringify(data,null,2))
 console.log(data)
 }finally{await browser.close()}

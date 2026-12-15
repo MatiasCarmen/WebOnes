@@ -1,6 +1,6 @@
-# WebOnes Apocalipsis v0.1.0
+# WebOnes Apocalipsis v0.2.0
 
-Sitio corporativo estático de WebOnes. Diagrama por capas con encendido interactivo, menú adaptable y bloques de servicios.
+Sitio corporativo estático de WebOnes. Visual Evolution incorpora el símbolo de encendido con filamentos, tres escenas manuales, gestos táctiles, navegación fija y entradas progresivas.
 
 ## Desarrollo local
 
@@ -16,7 +16,7 @@ npm run licenses
 npm run preview
 ```
 
-Abrir http://127.0.0.1:4321/. Para editar, detener la vista previa y usar `npm run dev`. El portal empresarial aparece como enlace externo. Contacto permite copiar una guía sin recopilar datos.
+Abrir http://127.0.0.1:4322/. Para editar, detener la vista previa y usar `npm run dev`. El portal empresarial aparece como enlace externo. Contacto permite copiar una guía sin recopilar datos.
 
 ## Pruebas opcionales
 

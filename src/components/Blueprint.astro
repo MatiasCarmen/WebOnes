@@ -1,0 +1,33 @@
+---
+interface Props{index:number}
+const {index}=Astro.props
+const names=['software','automatizacion','consultoria']
+const range=Array.from({length:10},(_,i)=>i)
+---
+<svg viewBox="0 0 340 156" class="blueprint" fill="none" aria-hidden="true">
+ <defs>
+  <pattern id={names[index]} width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r=".85" fill="currentColor" opacity=".3"/></pattern>
+ </defs>
+ <rect width="340" height="156" fill={'url(#'+names[index]+')'}/>
+ <g stroke="currentColor" stroke-width="1.45" stroke-linejoin="round">
+ {index===0&&range.map(i=><path class="sheet" d={'M92 '+(83-i*4)+'l78 -38 78 38-78 38Z'} fill="white" style={'--h:'+i} />)}
+ {index===0&&<path d="M151 34l-15 9 15 9m38-18 15 9-15 9m-11-22-16 26" stroke-width="3"/>}
+ {index===1&&<>
+ {range.map(i=><path class="sheet" style={'--h:'+i} d={'M54 '+(54+i*5)+'H105 Q120 '+(54+i*5)+' 137 79 T170 '+(79+(i-5)*9)+' T226 78 H285'}/>)}
+ {[67,170,273].map((x,i)=><g transform={'translate('+x+' 78)'}><rect x="-17" y="-17" width="34" height="34" rx="8" fill="white"/><circle r={i===1?8:4} fill="currentColor"/></g>)}
+ </>}
+ {index===2&&<>
+ {range.map(i=><ellipse class="sheet" style={'--h:'+i} cx="170" cy="78" rx="78" ry="30" transform={'rotate('+(i*13-60)+' 170 78)'}/>)}
+ <circle cx="170" cy="78" r="9" fill="currentColor" stroke="white"/>
+ </>}
+ </g>
+</svg>
+<style>
+.blueprint{display:block;width:100%;color:#1376ce;margin-bottom:24px}
+article:nth-child(2) .blueprint{color:#16805b}
+article:nth-child(3) .blueprint{color:#d96014}
+@media(prefers-reduced-motion:no-preference){
+.sheet{transition:translate .4s ease-out}
+article:is(:hover,:focus-within) .sheet{translate:0 calc((5 - var(--h))*1.6px)}
+}
+</style>
