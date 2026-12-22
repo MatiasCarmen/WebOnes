@@ -72,8 +72,19 @@ await touch.waitForFunction(()=>document.querySelector('#number').textContent===
 await touch.waitForTimeout(650)
 await touch.screenshot({path:'evidencias/gesto-movil.png'})
 await touch.close()
+const withoutJs=await browser.newPage({viewport:{width:390,height:844},javaScriptEnabled:false})
+try {
+ await withoutJs.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort())
+ await withoutJs.goto(origin)
+ assert.equal(await withoutJs.locator('#menu').isVisible(),false)
+ assert.equal(await withoutJs.getByRole('navigation',{name:'Principal'}).isVisible(),true)
+ await withoutJs.getByRole('navigation',{name:'Principal'}).locator('a[href="/#servicios"]').click()
+ assert(withoutJs.url().endsWith('#servicios'))
+} finally {
+ await withoutJs.close()
+}
 assert.deepEqual(errors,[])
-const data={browser:browser.version(),results,errors,swipe:'390px 01 → 02'}
+const data={browser:browser.version(),results,errors,swipe:'390px 01 → 02',navigationWithoutJs:true}
 await writeFile('evidencias/navegador.json',JSON.stringify(data,null,2))
 console.log(data)
 }finally{await browser.close()}

@@ -8,7 +8,7 @@ Las ilustraciones se generan con SVG y CSS propios. La configuración de Vercel 
 
 | Paquete | Versión | Licencia declarada |
 |---|---|---|
-| astro | 6.4.8 | MIT |
+| astro | 7.5.3 | MIT |
 | @astrojs/check | 0.9.12 | MIT |
 | typescript | 5.9.3 | Apache-2.0 |
 | @fontsource-variable/montserrat | 5.3.1 | OFL-1.1 |

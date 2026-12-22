@@ -1,10 +1,10 @@
-# WebOnes Apocalipsis v0.2.0
+# WebOnes Apocalipsis v0.2.1
 
 Sitio corporativo estático de WebOnes. Visual Evolution incorpora el símbolo de encendido con filamentos, tres escenas manuales, gestos táctiles, navegación fija y entradas progresivas.
 
 ## Desarrollo local
 
-Entorno de referencia con Node.js 22.22.2 y npm 10.9.7. Desde la raíz del proyecto, ejecutar en orden
+Entorno de referencia con Node.js 24.23.0 y npm 11.21.3. Desde la raíz del proyecto, ejecutar en orden
 
 ```sh
 export ASTRO_TELEMETRY_DISABLED=1
@@ -27,3 +27,5 @@ Con la vista previa activa, ejecutar `npm run qa` y `node tests/lab.mjs` desde o
 La marca aparece como texto y el icono es provisional. Las piezas corporativas de distribución restringida y las imágenes sociales se mantienen fuera del repositorio. La vista previa conserva noindex. No hay flujo de publicación. No habilitar despliegues sin revisión independiente.
 
 [Arquitectura y licencias](docs/Arquitectura.md) · [Registro de dependencias](docs/licencias.tsv)
+
+[Validación de CLS, perfiles y CI inactiva](docs/Validacion.md)

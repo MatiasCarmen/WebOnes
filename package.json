@@ -1,6 +1,25 @@
 {
-  "name":"webones-apocalipsis","version":"0.2.0","private":true,"type":"module",
-  "engines":{"node":">=22.12.0 <23"},"packageManager":"npm@10.9.7",
-  "scripts":{"dev":"astro dev --host 127.0.0.1","check":"astro check","build":"astro build","preview":"astro preview --host 127.0.0.1 --port 4322","test":"node tests/static.test.mjs","qa":"node tests/browser.mjs","licenses":"node tests/licenses.mjs"},
-  "devDependencies":{"astro":"6.4.8","typescript":"5.9.3","@astrojs/check":"0.9.12","@fontsource-variable/montserrat":"5.3.1"}
+  "name": "webones-apocalipsis",
+  "version": "0.2.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.23.0 <25"
+  },
+  "packageManager": "npm@11.21.3",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1",
+    "check": "astro check",
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1 --port 4322",
+    "test": "node tests/static.test.mjs && node tests/cls.test.mjs",
+    "qa": "node tests/browser.mjs",
+    "licenses": "node tests/licenses.mjs"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@fontsource-variable/montserrat": "5.3.1",
+    "astro": "7.5.3",
+    "typescript": "5.9.3"
+  }
 }

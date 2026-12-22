@@ -11,6 +11,7 @@ const root=Astro.site!.href
 <!doctype html>
 <html lang="es-PE">
 <head>
+ <script is:inline>document.documentElement.classList.add("js")</script>
  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
  <title>{title}</title><meta name="description" content={description}/>
  <meta name="robots" content="noindex,nofollow"/><meta name="theme-color" content="#070B14"/>
@@ -21,7 +22,7 @@ const root=Astro.site!.href
 <a href="#contenido" class="skip">Saltar al contenido</a>
 <header><div class="wrap bar">
 <a href="/#inicio" aria-label="WebOnes, inicio"><span class="logo">WebOnes</span></a>
-<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menú principal" hidden><span></span><span></span></button>
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menú principal"><span></span><span></span></button>
 <nav aria-label="Principal" id="nav">{nav.map(([id,text])=><a href={'/#'+id}>{text}</a>)}</nav>
 <a class="portal" href={portal}>Portal empresarial <Arrow direction="up"/></a>
 </div></header>
@@ -30,7 +31,6 @@ const root=Astro.site!.href
 <script>
  const menu=document.querySelector<HTMLButtonElement>('#menu')!
  const nav=document.querySelector('nav')!
- menu.hidden=false
  const toggle=(open:boolean)=>{menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open)}
  menu.onclick=()=>toggle(!nav.classList.contains('open'))
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){toggle(false);menu.focus()}})
