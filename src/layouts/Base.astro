@@ -1,55 +1,63 @@
 ---
 import '../styles/site.css'
-import { company,nav,portal } from '../data/site'
-import Arrow from '../components/Arrow.astro'
-interface Props {error?:boolean}
-const {error=false}=Astro.props
-const title=error?'Página no encontrada | WebOnes':'WebOnes | Ingeniería de software y automatización en Perú'
-const description='Desarrollo de software a medida, automatización de procesos y consultoría tecnológica para empresas en Perú. Conoce las soluciones de WebOnes.'
-const root=Astro.site!.href
+import { company, nav, siteName } from '../data/site'
+interface Props { title: string; description: string; active?: string; notFound?: boolean }
+const { title, description, active = '', notFound = false } = Astro.props
+const canonical = new URL(Astro.url.pathname, Astro.site)
+const currentRoute = active || Astro.url.pathname
+const navItems = nav.map((item) => {
+  const current: 'page' | 'location' | undefined =
+    currentRoute === item.href
+      ? 'page'
+      : item.href !== '/' && currentRoute.startsWith(`${item.href}/`)
+        ? 'location'
+        : undefined
+  return { ...item, current }
+})
 ---
 <!doctype html>
 <html lang="es-PE">
-<head>
- <script is:inline>document.documentElement.classList.add("js")</script>
- <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
- <title>{title}</title><meta name="description" content={description}/>
- <meta name="robots" content="noindex,nofollow"/><meta name="theme-color" content="#070B14"/>
- <link rel="icon" href="/icon.svg" type="image/svg+xml"/>
- {!error && <><link rel="canonical" href={root}/><meta property="og:type" content="website"/><meta property="og:locale" content="es_PE"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={root}/><script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@type':'Organization',name:'WebOnes',legalName:company,url:root})}/></>}
-</head>
-<body id="inicio">
-<a href="#contenido" class="skip">Saltar al contenido</a>
-<header><div class="wrap bar">
-<a href="/#inicio" aria-label="WebOnes, inicio"><span class="logo">WebOnes</span></a>
-<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menú principal"><span></span><span></span></button>
-<nav aria-label="Principal" id="nav">{nav.map(([id,text])=><a href={'/#'+id}>{text}</a>)}</nav>
-<a class="portal" href={portal}>Portal empresarial <Arrow direction="up"/></a>
-</div></header>
-<main id="contenido"><slot/></main>
-<footer><div class="wrap"><span class="logo">WebOnes</span><small>{company} · Perú</small><a href="/#inicio">Volver al inicio ↑</a></div></footer>
-<script>
- const menu=document.querySelector<HTMLButtonElement>('#menu')!
- const nav=document.querySelector('nav')!
- const toggle=(open:boolean)=>{menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open)}
- menu.onclick=()=>toggle(!nav.classList.contains('open'))
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){toggle(false);menu.focus()}})
- document.addEventListener('click',e=>{if(!menu.contains(e.target as Node)) toggle(false)})
- document.addEventListener('focusin',e=>{if(!(e.target as HTMLElement).closest('header'))toggle(false)})
- const links=Array.from(nav.querySelectorAll('a'))
- function mark(){
- const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-4
- const current=atEnd?links.at(-1):links.filter(a=>(document.querySelector(a.hash)?.getBoundingClientRect().top??Infinity)<=innerHeight*.4).pop()
- links.forEach(a=>{if(a===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
- }
- if(document.querySelector('#servicios')){
-   let queued=false
-   mark()
-   addEventListener('scroll',()=>{
-    if(queued)return
-    queued=true
-    requestAnimationFrame(()=>{queued=false;mark()})
-   },{passive:true})
- }
-</script>
-</body></html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080c16" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>{title} | WebOnes</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:title" content={`${title} | WebOnes`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {!notFound && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: siteName, legalName: company, url: Astro.site?.href })} />}
+  </head>
+  <body>
+    <a href="#contenido" class="skip">Saltar al contenido</a>
+    <header>
+      <div class="wrap masthead">
+        <a class="wordmark" href="/" aria-label="WebOnes, inicio"><img src="/icon.svg" alt="" width="36" height="36" /><span>WebOnes</span></a>
+        <nav class="primary-nav" aria-label="Principal">
+          {navItems.map((item) => <a href={item.href} aria-current={item.current}>{item.label}</a>)}
+        </nav>
+        <!-- Future client portal integration point. Intentionally empty; no public portal URL is configured. -->
+        <slot name="client-portal" />
+        <details class="mobile-menu">
+          <summary>Menú <span aria-hidden="true">＋</span></summary>
+          <nav aria-label="Navegación móvil">
+            {navItems.map((item) => <a href={item.href} aria-current={item.current}>{item.label}</a>)}
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="contenido"><slot /></main>
+    <footer>
+      <div class="wrap footer-inner">
+        <a class="wordmark" href="/" aria-label="WebOnes, inicio"><img src="/icon.svg" alt="" width="36" height="36" /><span>WebOnes</span></a>
+        <p>{company} · Perú</p>
+        <a href="#contenido">Volver arriba ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>

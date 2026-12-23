@@ -1,0 +1,14 @@
+---
+interface Props { eyebrow: string; title: string; intro: string; active?: string }
+const { eyebrow, title, intro, active } = Astro.props
+---
+<section class="lead-band">
+  <div class="wrap lead-band-inner">
+    <div>
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>{title}</h1>
+    </div>
+    <p class="lead-copy">{intro}</p>
+  </div>
+  {active && <span class="lead-index" aria-hidden="true">{active}</span>}
+</section>

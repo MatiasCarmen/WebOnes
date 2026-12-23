@@ -1,6 +1,6 @@
 # Arquitectura y procedencia
 
-Astro genera una portada y una página 404. TypeScript estricto valida los componentes. Los tokens y reglas adaptables residen en src/styles. El catálogo y el enlace del portal están en src/data/site.ts. El sitio carece de backend, base de datos y scripts de seguimiento.
+Astro genera rutas para portada, servicios, tres fichas de servicio, soluciones, proyectos, nosotros, contacto y 404. TypeScript estricto valida los componentes. Los tokens y reglas adaptables residen en src/styles. Los datos de servicios y soluciones se mantienen en src/data/site.ts. El sitio carece de backend, base de datos y scripts de seguimiento.
 
 Las ilustraciones se generan con SVG y CSS propios. La configuración de Vercel deshabilita el despliegue automático por Git. El repositorio entrega pruebas locales sin flujos automáticos en esta rama. No se incluyen credenciales ni se necesitan variables secretas.
 
@@ -17,4 +17,4 @@ El archivo public/Montserrat-LICENSE.txt acompaña a la fuente servida localment
 
 ## Validación
 
-Comprobar navegación, menú móvil, estado de encendido, teclado, movimiento reducido y página 404. Verificar que el portal solo figure como enlace. Los presupuestos de pruebas son 30 KiB de JavaScript y 40 KiB de CSS con gzip. Las medidas de laboratorio sobre loopback no equivalen a datos de campo ni a conformidad WCAG.
+Comprobar navegación, menú móvil nativo, estado de encendido, teclado, movimiento reducido y página 404. La cabecera tiene un slot vacío para una posible integración futura de portal; no se publica un enlace. `npm test` valida HTML, metadatos por ruta, la ausencia de formularios y los presupuestos de 30 KiB de JavaScript y 40 KiB de CSS con gzip. `npm run qa` valida acciones y errores de Chrome en loopback. Las medidas de laboratorio sobre loopback no equivalen a datos de campo ni a conformidad WCAG.

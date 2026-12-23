@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro'
+import Lead from '../components/Lead.astro'
+import ProcessDiagram from '../components/ProcessDiagram.astro'
+import { solutions } from '../data/site'
+---
+<Base title="Soluciones" description="Ejemplos de procesos empresariales que pueden ordenarse con software y automatización." active="/soluciones">
+  <Lead eyebrow="Soluciones" title="El sistema sigue al proceso." intro="Ejemplos de flujos que una empresa puede adaptar a su operación, responsables y reglas." />
+  <section class="solution-library"><div class="wrap section-space">
+    {solutions.map((solution, index) => <article class={`solution-case case-${index + 1}`}>
+      <div class="case-copy"><p class="eyebrow">Caso de uso · 0{index + 1}</p><h2>{solution.title}</h2><p>{solution.description}</p><ol class="step-list">{solution.steps.map((step, stepIndex) => <li><span>0{stepIndex + 1}</span>{step}</li>)}</ol></div>
+      <ProcessDiagram kind={index === 0 ? 'software' : index === 1 ? 'automation' : 'consulting'} label={`${solution.title}: etapas de ejemplo`} />
+    </article>)}
+  </div></section>
+  <section class="contact-band"><div class="wrap contact-band-inner"><p class="eyebrow">Tu operación</p><h2>Las reglas empiezan por entender el trabajo.</h2><div><p>Cuéntanos qué parte del proceso necesita ordenarse.</p><a class="text-link" href="/contacto">Preparar la conversación <span aria-hidden="true">↗</span></a></div></div></section>
+</Base>

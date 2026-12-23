@@ -2,9 +2,9 @@
 import Power from './Power.astro'
 import Arrow from './Arrow.astro'
 const slides=[
- ['Ingeniería de software','Pon tu','negocio','en ','ON','Desarrollamos software a medida, automatizamos procesos y conectamos los sistemas de tu negocio.'],
- ['Integración de sistemas','Conecta','tus','', 'sistemas','Unimos ventas, inventario y facturación para que cada área trabaje con la misma información.'],
- ['Automatización de procesos','Menos','tareas','', 'repetidas','Automatizamos avisos, aprobaciones y reportes para que tu equipo pueda atender las excepciones.']
+ ['Ingeniería de software','Pon tu','negocio','en ','ON','Desarrollo de software a medida, automatización de procesos y consultoría tecnológica.'],
+ ['Software a medida','Diseña','para tu','', 'operación','Aplicaciones web y sistemas a medida para gestionar las operaciones de tu empresa.'],
+ ['Procesos y tecnología','Haz más','claro el','', 'proceso','Conecta herramientas y revisa qué mejorar, integrar o reemplazar.']
 ]
 ---
 <section class="hero" aria-label="Propuestas de WebOnes" aria-roledescription="carrusel">
@@ -17,7 +17,7 @@ const slides=[
 <p role="heading" aria-level="1" class="headline">{first} <br/>{second}<br/>{prefix}<span>{last}</span><b>.</b></p>}
 <p class="lead">{lead}</p></div>)}
 </div>
-<div class="actions"><a class="button" href="#contacto">Hablemos de tu proyecto <Arrow direction="up"/></a><a class="secondary" href="#servicios">Ver servicios <Arrow direction="down"/></a></div>
+<div class="actions"><a class="button" href="/contacto">Hablemos de tu proyecto <Arrow direction="up"/></a><a class="secondary" href="/servicios">Ver servicios <Arrow direction="down"/></a></div>
 </div>
 <div class="art">
 <div class="scene"><Power/></div>
@@ -34,7 +34,7 @@ const slides=[
 </div>
 <div class="sliderbar" hidden>
  <div class="numbers"><span id="number">01</span><span class="track"><span></span></span><span>03</span></div>
- <div class="arrows"><button aria-label="Propuesta anterior"><Arrow/></button><button aria-label="Propuesta siguiente"><Arrow/></button></div>
+ <div class="arrows"><button aria-label="Propuesta anterior"><Arrow direction="left"/></button><button aria-label="Propuesta siguiente"><Arrow/></button></div>
 </div>
 </div>
 </section>

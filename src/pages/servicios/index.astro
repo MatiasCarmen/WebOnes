@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro'
+import Blueprint from '../../components/Blueprint.astro'
+import Lead from '../../components/Lead.astro'
+import { services } from '../../data/site'
+---
+<Base title="Servicios" description="Desarrollo de software a medida, automatización de procesos y consultoría tecnológica." active="/servicios">
+  <Lead eyebrow="Servicios" title="Tecnología para el trabajo diario." intro="Tres áreas de trabajo para entender tus procesos, diseñar una respuesta y acompañar su desarrollo." />
+  <section class="service-index"><div class="wrap section-space">
+    {services.map((service, index) => <a class="service-feature" href={`/servicios/${service.slug}`}>
+      <div class="feature-visual"><Blueprint index={index} /><span>{service.marker}</span></div>
+      <div class="feature-copy"><p class="eyebrow">Servicio {service.marker}</p><h2>{service.title}</h2><p>{service.short}</p><span class="text-link">Ver alcance <span aria-hidden="true">↗</span></span></div>
+    </a>)}
+  </div></section>
+  <section class="contact-band"><div class="wrap contact-band-inner"><p class="eyebrow">Siguiente paso</p><h2>Revisemos el proceso.</h2><div><p>La conversación comienza con el reto que tu equipo quiere resolver.</p><a class="text-link" href="/contacto">Preparar la conversación <span aria-hidden="true">↗</span></a></div></div></section>
+</Base>

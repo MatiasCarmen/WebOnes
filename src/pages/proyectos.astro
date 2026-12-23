@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro'
+import { portfolio } from '../data/site'
+---
+<Base title="Proyectos" description="Proyectos de WebOnes con alcance y autorización verificables." active="/proyectos">
+  <section class="projects-opening"><div class="wrap projects-opening-inner"><p class="eyebrow">Proyectos</p><h1>El trabajo se cuenta<br />con contexto.</h1><p>Publicaremos proyectos cuando podamos compartir su alcance con autorización.</p></div><span class="project-lines" aria-hidden="true"></span></section>
+  <section class="projects-register"><div class="wrap section-space">
+    {portfolio.length ? <div class="project-list">{portfolio.map((project) => <article class="project-record"><p class="eyebrow">Proyecto</p><h2>{project.title}</h2><p>{project.scope}</p><p class="project-evidence">Alcance documentado</p></article>)}</div> : <div class="empty-projects"><span class="empty-mark" aria-hidden="true">—</span><div><h2>Fichas en preparación.</h2><p>Aún no contamos con proyectos autorizados y documentados para presentar aquí.</p></div></div>}
+  </div></section>
+</Base>

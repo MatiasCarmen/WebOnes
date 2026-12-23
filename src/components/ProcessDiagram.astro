@@ -1,0 +1,9 @@
+---
+interface Props { kind: 'software' | 'automation' | 'consulting'; label: string }
+const { kind, label } = Astro.props
+const tokens = kind === 'software' ? ['Alcance', 'Diseño', 'Entrega'] : kind === 'automation' ? ['Entrada', 'Regla', 'Excepción'] : ['Diagnóstico', 'Prioridad', 'Plan']
+---
+<div class={`process-visual ${kind}`} role="img" aria-label={label}>
+  <div class="diagram-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+  <ol>{tokens.map((token, index) => <li><span>0{index + 1}</span>{token}</li>)}</ol>
+</div>
