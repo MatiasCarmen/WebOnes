@@ -1,4 +1,4 @@
-# WebOnes Corporate Experience v0.3.0
+# WebOnes Apocalipsis v0.3.1 · Refinement
 
 Static Spanish language company site for WebOnes. Astro generates the home page, service index, three service details, solutions, projects, about, contact and 404 routes. Page titles and canonical URLs are route specific; every route remains `noindex,nofollow`.
 

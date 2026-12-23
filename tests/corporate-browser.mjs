@@ -15,7 +15,7 @@ const routes = [
   '/contacto',
 ]
 const browser = await chromium.launch({
-  executablePath: process.env.CHROME_PATH || '/opt/google/chrome/chrome',
+  executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome',
   headless: true,
 })
 const errors = []
@@ -24,6 +24,14 @@ const expectedNotFoundUrl = new URL('/route-does-not-exist', origin).href
 
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 960 } })
+  await page.addInitScript(() => {
+    window.__layoutShifts = []
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries()) {
+        if (!entry.hadRecentInput) window.__layoutShifts.push(entry.value)
+      }
+    }).observe({ type: 'layout-shift', buffered: true })
+  })
   page.on('pageerror', (error) => errors.push(error.message))
   page.on('console', (message) => {
     if (message.type() !== 'error') return
@@ -71,6 +79,47 @@ try {
   assert.equal(await page.textContent('#number'), '02')
   checks.push({ action: 'home CTAs, power keyboard, scene arrow', status: 'passed' })
 
+  const resizePage = await browser.newPage({ viewport: { width: 320, height: 780 } })
+  resizePage.on('pageerror', (error) => errors.push(error.message))
+  resizePage.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()) })
+  await resizePage.addInitScript(() => {
+    window.__layoutShifts = []
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.__layoutShifts.push(entry.value)
+    }).observe({ type: 'layout-shift', buffered: true })
+  })
+  await resizePage.route('**/*.woff2', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 250))
+    await route.continue()
+  })
+  await resizePage.goto(origin, { waitUntil: 'domcontentloaded' })
+  const compactHero = await resizePage.evaluate(() => {
+    const art = document.querySelector('.art').getBoundingClientRect()
+    const primary = document.querySelector('.hero .button').getBoundingClientRect()
+    const secondary = document.querySelector('.hero .secondary').getBoundingClientRect()
+    return { art: { width: art.width, height: art.height }, primary: { top: primary.top, bottom: primary.bottom, left: primary.left, right: primary.right }, secondary: { top: secondary.top, bottom: secondary.bottom }, width: document.documentElement.scrollWidth }
+  })
+  assert(compactHero.art.width > 0 && compactHero.art.height > 0, 'hero artwork must reserve space at 320px')
+  assert(compactHero.secondary.top >= compactHero.primary.bottom, 'hero actions must keep a stable stacked order at 320px')
+  assert.equal(compactHero.width, 320, 'home must not overflow at 320px')
+  await resizePage.setViewportSize({ width: 390, height: 844 })
+  await resizePage.evaluate(() => document.fonts.ready)
+  const resizedHero = await resizePage.evaluate(() => {
+    const art = document.querySelector('.art').getBoundingClientRect()
+    const button = document.querySelector('.power').getBoundingClientRect()
+    const toggle = document.querySelector('.switch-line').getBoundingClientRect()
+    return { width: document.documentElement.scrollWidth, art: art.height, artWidth: art.width, buttonWidth: button.width, toggleInside: toggle.left >= art.left && toggle.right <= art.right && toggle.bottom <= innerHeight }
+  })
+  assert.equal(resizedHero.width, 390, 'home must reflow without horizontal overflow at 390px')
+  assert(resizedHero.art > 0 && resizedHero.buttonWidth === resizedHero.artWidth)
+  assert(resizedHero.toggleInside, 'power toggle must remain inside the art at 390px')
+  const mobileShifts = await resizePage.evaluate(() => window.__layoutShifts.reduce((sum, shift) => sum + shift, 0))
+  assert(mobileShifts < 0.1, `mobile home layout shift should stay below 0.1 (observed ${mobileShifts})`)
+  await resizePage.locator('.power').click()
+  assert.equal(await resizePage.locator('.power').getAttribute('aria-pressed'), 'false')
+  checks.push({ action: '320px reflow, resize during font load, hero space and CLS', status: 'passed', mobileShifts })
+  await resizePage.close()
+
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto(`${origin}/servicios/consultoria`)
   const consultingColumns = await page.locator('.detail-layout').evaluate((element) =>
@@ -79,6 +128,18 @@ try {
   const consultingDiagram = await page.locator('.detail-art').boundingBox()
   assert.equal(consultingColumns, 1)
   assert(consultingDiagram.width >= 300 && consultingDiagram.height >= 100)
+  await page.goto(`${origin}/servicios/automatizacion`)
+  const automationOrder = await page.evaluate(() => {
+    const title = document.querySelector('.detail-layout h1').getBoundingClientRect()
+    const diagram = document.querySelector('.detail-layout > .detail-art').getBoundingClientRect()
+    return title.bottom <= diagram.top
+  })
+  assert.equal(automationOrder, true, 'automation mobile page must show title before its diagram')
+  const stepsDisclosure = page.locator('.process-detail').first()
+  await stepsDisclosure.locator('summary').click()
+  assert.match(await stepsDisclosure.locator('summary').innerText(), /Ocultar pasos/)
+  const disclosureFlow = await stepsDisclosure.evaluate((details) => details.previousElementSibling.getBoundingClientRect().bottom <= details.getBoundingClientRect().top)
+  assert.equal(disclosureFlow, true, 'diagram steps must expand below the diagram')
 
   await page.goto(`${origin}/servicios`)
   const menu = page.locator('header details.mobile-menu')
@@ -86,16 +147,30 @@ try {
   await menu.locator('summary').focus()
   await page.keyboard.press('Enter')
   assert.equal(await menu.evaluate((element) => element.open), true)
+  await page.emulateMedia({ forcedColors: 'active' })
+  assert.equal(await menu.locator('summary span').evaluate((element) => getComputedStyle(element).color), 'rgb(0, 0, 0)')
+  await page.keyboard.press('Escape')
+  assert.equal(await menu.evaluate((element) => element.open), false)
+  assert.equal(await menu.locator('summary').evaluate((element) => element === document.activeElement), true)
+  await page.emulateMedia({ forcedColors: 'none' })
+  await menu.locator('summary').focus()
+  await page.keyboard.press('Enter')
   await menu.getByRole('link', { name: 'Soluciones', exact: true }).click()
   assert.equal(new URL(page.url()).pathname, '/soluciones')
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth === innerWidth), true)
-  checks.push({ action: 'mobile menu with keyboard and route', status: 'passed' })
+  checks.push({ action: 'mobile menu keyboard, Escape, forced colors and route', status: 'passed' })
 
   await page.goto(`${origin}/route-does-not-exist`)
   assert.equal(await page.locator('h1').textContent(), 'Esta ruta no está en el mapa.')
   await page.goto(`${origin}/contacto`)
   assert.equal(await page.locator('.quote-steps li').count(), 3)
   assert.equal(await page.locator('input,textarea,form,button[type="submit"]').count(), 0)
+  await page.setViewportSize({ width: 320, height: 780 })
+  for (const route of ['/servicios', '/servicios/automatizacion', '/nosotros', '/contacto']) {
+    await page.goto(`${origin}${route}`)
+    await page.addStyleTag({ content: '* { line-height: 1.5 !important; letter-spacing: .12em !important; word-spacing: .16em !important } p { margin-bottom: 2em !important }' })
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth === innerWidth), true, `${route} must reflow at 320px with WCAG text spacing`)
+  }
   assert.deepEqual(errors, [])
 
   const report = { browser: browser.version(), routes: checks, consoleErrors: errors, notFound: true, quoteFlow: 'informational only; no form or data collection' }
