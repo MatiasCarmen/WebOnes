@@ -2,8 +2,22 @@
 interface Props { kind: 'software' | 'automation' | 'consulting'; label: string }
 const { kind, label } = Astro.props
 const tokens = kind === 'software' ? ['Alcance', 'Diseño', 'Entrega'] : kind === 'automation' ? ['Entrada', 'Regla', 'Excepción'] : ['Diagnóstico', 'Prioridad', 'Plan']
+const notes = kind === 'software'
+  ? ['Acordamos usuarios y tareas.', 'Probamos el recorrido principal.', 'Entregamos sistema y documentación.']
+  : kind === 'automation'
+    ? ['Identificamos datos de entrada.', 'Aplicamos reglas acordadas.', 'Guardamos casos para revisión.']
+    : ['Revisamos sistemas y dependencias.', 'Ordenamos riesgos e impacto.', 'Definimos siguientes pasos.']
 ---
-<div class={`process-visual ${kind}`} role="img" aria-label={label}>
-  <div class="diagram-lines" aria-hidden="true"><span></span><span></span><span></span></div>
-  <ol>{tokens.map((token, index) => <li><span>0{index + 1}</span>{token}</li>)}</ol>
+<div class={`process-visual ${kind}`} role="group" aria-label={label}>
+  <div class="process-canvas">
+    <svg class="process-route" viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true">
+    {kind === 'software' ? <path d="M35 112H565" /> : kind === 'automation' ? <><path d="M35 145C90 145 105 65 165 65S230 145 300 145s78-80 135-80 72 80 130 80"/><path class="route-branch" d="M300 145v45h142"/></> : <><path d="M35 62h110c42 0 42 50 84 50h142c42 0 42-50 84-50h100"/><path class="route-branch" d="M145 62c0 47 0 100 84 100h142c42 0 42-50 84-50"/></>}
+    </svg>
+    <div class="diagram-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+    <ol>{tokens.map((token, index) => <li><span>0{index + 1}</span>{token}</li>)}</ol>
+  </div>
+  <details class="process-detail">
+    <summary><span class="detail-open">Ver pasos</span><span class="detail-close">Ocultar pasos</span></summary>
+    <ol>{notes.map((note) => <li>{note}</li>)}</ol>
+  </details>
 </div>

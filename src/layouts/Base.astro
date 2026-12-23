@@ -1,5 +1,6 @@
 ---
 import '../styles/site.css'
+import montserratFont from '@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url'
 import { company, nav, siteName } from '../data/site'
 interface Props { title: string; description: string; active?: string; notFound?: boolean }
 const { title, description, active = '', notFound = false } = Astro.props
@@ -26,6 +27,7 @@ const navItems = nav.map((item) => {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href={montserratFont} as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_PE" />
     <meta property="og:title" content={`${title} | WebOnes`} />
@@ -59,5 +61,14 @@ const navItems = nav.map((item) => {
         <a href="#contenido">Volver arriba ↑</a>
       </div>
     </footer>
+  <script>
+    const mobileMenu = document.querySelector<HTMLDetailsElement>('header .mobile-menu')
+    mobileMenu?.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !mobileMenu.open) return
+      event.preventDefault()
+      mobileMenu.open = false
+      mobileMenu.querySelector('summary')?.focus()
+    })
+  </script>
   </body>
 </html>
