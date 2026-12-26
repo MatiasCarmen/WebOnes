@@ -1,27 +1,30 @@
-# WebOnes
+# WebOnes (React + Vite)
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 14.2.1.
+Versión en React de la web, portada desde el proyecto Angular de la rama `main`.
 
-## Development server
+## Uso
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+Requiere Node 20.19+ o 22.12+.
 
-## Code scaffolding
+```bash
+npm install
+npm run dev      # http://localhost:5173, se actualiza al guardar
+npm run build    # genera dist/
+npm run preview  # sirve dist/
+npm run lint
+```
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Dónde está cada cosa
 
-## Build
+- `src/data/`: textos, imágenes y enlaces. Es lo que hay que editar para cambiar el contenido.
+- `src/pages/`: Home, About, Services, Blog, Faq, Contact y la página 404.
+- `src/sections/`: los bloques que forman las páginas.
+- `src/components/`: encabezado, pie, carrusel, visor de imágenes, acordeón, etc.
+- `src/styles/theme.css`: estilos originales de la plantilla.
+- `src/styles/animations.css`: animaciones que antes hacían jQuery y sus plugins.
+- `public/assets/images/`: imágenes.
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## A tener en cuenta
 
-## Running unit tests
-
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+- Los formularios abren el programa de correo del visitante; no hay servidor que reciba los mensajes.
+- Al publicar, el servidor debe devolver `index.html` en cualquier ruta (`/about`, `/blog`...).

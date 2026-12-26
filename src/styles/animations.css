@@ -1,0 +1,314 @@
+/* Animaciones que en Angular hacían jQuery y sus plugins. */
+
+/* Líneas en movimiento detrás de los títulos (la imagen mide 139px). */
+.bg-moving {
+  animation: bg-moving 2.78s linear infinite;
+}
+@keyframes bg-moving {
+  from { background-position: 0 0; }
+  to { background-position: -139px 0; }
+}
+
+/* Pantalla de carga */
+.loading-area {
+  transition: opacity 1s;
+}
+.loading-area.is-fading {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Botón para volver arriba */
+button.scroltop {
+  display: block;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1s, visibility 1s;
+}
+button.scroltop.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Panel "Get in touch" */
+.contact-slide-hide {
+  right: 100%;
+  visibility: hidden;
+  transition: right 0.4s ease-in-out, visibility 0.4s;
+}
+.contact-slide-hide.is-open {
+  right: 0;
+  visibility: visible;
+}
+.contact-nav .contact_close {
+  padding: 0;
+  background: none;
+  color: #23252d;
+  line-height: 1.5;
+}
+/* El correo es algo más ancho que su columna: que no se corte. */
+.contact-nav-info .icon-content {
+  display: flow-root;
+  overflow: visible;
+}
+.input-animate.is-raised label {
+  top: 0;
+  line-height: 18px;
+  font-size: 12px;
+}
+.input-animate.is-focused .spin {
+  width: 100%;
+}
+
+/* Menú lateral en móvil */
+@media (max-width: 991px) {
+  .site-header .header-nav.collapse {
+    display: block;
+    visibility: hidden;
+    transition: left 0.5s linear, visibility 0.5s !important;
+  }
+  .site-header.active .header-nav.collapse {
+    visibility: visible;
+  }
+}
+
+/* Acordeón */
+.acod-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s ease;
+}
+.acod-collapse.is-open {
+  grid-template-rows: 1fr;
+}
+.acod-collapse > .acod-body {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Cuadrícula del blog */
+.masonry-outer {
+  position: relative;
+}
+.masonry-outer > .masonry-item {
+  position: absolute;
+}
+.masonry-ready > .masonry-item {
+  transition: left 1s, top 1s;
+}
+
+.contact-map {
+  display: block;
+  width: 100%;
+  height: 500px;
+  border: 0;
+}
+
+/* Carruseles */
+.owl-carousel .owl-stage {
+  touch-action: pan-y;
+  user-select: none;
+}
+
+/* ---------- Portada ---------- */
+.hero {
+  position: relative;
+  height: calc(100vh - var(--header-height, 128px));
+  height: calc(100svh - var(--header-height, 128px));
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  background: #f8f8f8 center / cover no-repeat;
+  animation: hero-fade 0.3s both;
+}
+.hero-shade,
+.hero-border-left,
+.hero-border-bottom {
+  position: absolute;
+  inset: 0;
+}
+.hero-shade {
+  background: rgba(0, 0, 0, 0.7);
+  animation: hero-fade 1.5s 0.15s cubic-bezier(0.455, 0.03, 0.515, 0.955) both;
+}
+.hero-border-left { border-left: 40px solid #eef1f2; }
+.hero-border-bottom { border-bottom: 80px solid #eef1f2; }
+
+/* El texto se diseña en un lienzo fijo y se escala con la pantalla. */
+.hero-canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--canvas-width);
+  height: var(--canvas-height);
+  transform: translate(-50%, -50%) scale(var(--canvas-scale));
+}
+.hero-layer {
+  position: absolute;
+  left: 50px;
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+}
+.hero-tag {
+  top: 150px;
+  width: 700px;
+  font-size: 22px;
+  line-height: 26px;
+  font-weight: 500;
+  letter-spacing: 9px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.hero-title {
+  top: 190px;
+  left: 46px;
+  width: 700px;
+  font-size: 64px;
+  line-height: 80px;
+  font-weight: 800;
+}
+.hero-text {
+  top: calc(50% + 30px);
+  width: 600px;
+  font-size: 18px;
+  line-height: 30px;
+  transform: translateY(-50%);
+}
+.hero-button {
+  top: calc(50% + 120px);
+  line-height: 30px;
+  overflow: hidden;
+  transform: translateY(-50%);
+}
+
+/* Un bloque blanco cruza el texto y lo descubre. */
+.hero-reveal {
+  position: relative;
+  display: block;
+  animation: hero-appear 0.75s 0.2s step-end both;
+}
+.hero-reveal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  visibility: visible;
+  animation: hero-block 0.75s 0.2s cubic-bezier(0.77, 0, 0.175, 1) both;
+}
+.hero-reveal-late,
+.hero-reveal-late::after {
+  animation-delay: 0.3s;
+}
+.hero-drop {
+  animation: hero-drop 1.5s 1s cubic-bezier(0.77, 0, 0.175, 1) both;
+}
+.is-leaving .hero-reveal {
+  animation: hero-disappear 0.5s step-end both;
+}
+.is-leaving .hero-reveal::after {
+  animation: hero-block-back 0.5s cubic-bezier(0.165, 0.84, 0.44, 1) both;
+}
+.is-leaving .hero-drop {
+  animation: hero-drop 0.5s ease-in reverse both;
+}
+.is-leaving .hero-shade {
+  animation: none;
+}
+
+@keyframes hero-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes hero-appear {
+  0% { color: transparent; }
+  50%, 100% { color: #fff; }
+}
+@keyframes hero-disappear {
+  0% { color: #fff; }
+  50%, 100% { color: transparent; }
+}
+@keyframes hero-block {
+  0% { transform: scaleX(0); transform-origin: left; }
+  50% { transform: scaleX(1); transform-origin: left; }
+  50.01% { transform: scaleX(1); transform-origin: right; }
+  100% { transform: scaleX(0); transform-origin: right; }
+}
+@keyframes hero-block-back {
+  0% { transform: scaleX(0); transform-origin: right; }
+  50% { transform: scaleX(1); transform-origin: right; }
+  50.01% { transform: scaleX(1); transform-origin: left; }
+  100% { transform: scaleX(0); transform-origin: left; }
+}
+@keyframes hero-drop {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+/* Barra de tiempo: al llenarse, pasa a la siguiente diapositiva. */
+.hero .tp-bannertimer {
+  width: 100%;
+  transform-origin: left;
+  animation: hero-timer 9s linear both;
+}
+@keyframes hero-timer {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.hero .tparrows {
+  position: absolute;
+  top: 100%;
+  left: 100%;
+  z-index: 100;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+.hero .tparrows:hover { color: #23252d; }
+.hero .tparrows svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  transition: transform 0.3s;
+}
+.hero .tparrows:hover svg { transform: scale(1.5); }
+.hero .tp-leftarrow { transform: translate(-140px, -70px); }
+.hero .tp-rightarrow { transform: translate(-70px, -70px); }
+
+@media (max-width: 1024px) {
+  .hero-border-left { display: none; }
+  .hero-tag { width: 600px; }
+  .hero-title { width: 600px; font-size: 54px; line-height: 70px; }
+  .hero-text { top: calc(50% + 60px); }
+  .hero-button { top: calc(50% + 140px); }
+}
+@media (max-width: 778px) {
+  .hero-border-bottom { display: none; }
+  .hero-layer {
+    left: 50%;
+    text-align: center;
+    transform: translateX(-50%);
+  }
+  .hero-text,
+  .hero-button { transform: translate(-50%, -50%); }
+  .hero-tag { font-size: 20px; }
+  .hero-title { width: 500px; font-size: 44px; line-height: 60px; }
+  .hero-text { top: calc(50% + 50px); width: 500px; }
+  .hero .tparrows { width: 40px; height: 40px; }
+  .hero .tp-rightarrow { transform: translate(-50px, -50px); }
+}
+@media (max-width: 480px) {
+  .hero-tag { top: 100px; width: 380px; font-size: 16px; line-height: 22px; }
+  .hero-title { top: 150px; width: 380px; font-size: 34px; line-height: 50px; }
+  .hero-text { top: calc(50% + 70px); width: 380px; font-size: 16px; }
+  .hero-button { top: calc(50% + 150px); }
+}
