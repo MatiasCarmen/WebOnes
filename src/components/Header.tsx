@@ -68,7 +68,7 @@ export function Header() {
               <div className="logo-header">
                 <div className="logo-header-inner logo-header-one">
                   <Link to="/">
-                    <img src="/assets/images/logo-1.png" alt={site.name} />
+                    <img src="/assets/images/webones-logo-horizontal.svg" width="602" height="150" alt={site.name} />
                   </Link>
                 </div>
               </div>

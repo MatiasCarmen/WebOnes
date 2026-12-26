@@ -43,7 +43,7 @@ button.scroltop.is-visible {
 .contact-nav .contact_close {
   padding: 0;
   background: none;
-  color: #23252d;
+  color: var(--wo-tinta);
   line-height: 1.5;
 }
 /* El correo es algo más ancho que su columna: que no se corte. */
@@ -134,8 +134,8 @@ button.scroltop.is-visible {
   background: rgba(0, 0, 0, 0.7);
   animation: hero-fade 1.5s 0.15s cubic-bezier(0.455, 0.03, 0.515, 0.955) both;
 }
-.hero-border-left { border-left: 40px solid #eef1f2; }
-.hero-border-bottom { border-bottom: 80px solid #eef1f2; }
+.hero-border-left { border-left: 40px solid var(--wo-niebla); }
+.hero-border-bottom { border-bottom: 80px solid var(--wo-niebla); }
 
 /* El texto se diseña en un lienzo fijo y se escala con la pantalla. */
 .hero-canvas {
@@ -150,7 +150,7 @@ button.scroltop.is-visible {
   position: absolute;
   left: 50px;
   color: #fff;
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--wo-fuente);
 }
 .hero-tag {
   top: 150px;
@@ -271,7 +271,7 @@ button.scroltop.is-visible {
   cursor: pointer;
   transition: background-color 0.3s, color 0.3s;
 }
-.hero .tparrows:hover { color: #23252d; }
+.hero .tparrows:hover { color: var(--wo-tinta); }
 .hero .tparrows svg {
   width: 15px;
   height: 15px;

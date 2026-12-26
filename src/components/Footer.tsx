@@ -34,7 +34,7 @@ export function Footer() {
               <div className="widget widget_about">
                 <div className="logo-footer clearfix p-b15">
                   <Link to="/">
-                    <img src="/assets/images/logo-light.png" alt={site.name} />
+                    <img src="/assets/images/webones-logo-horizontal-negativo.svg" width="602" height="150" alt={site.name} />
                   </Link>
                 </div>
                 <p>{site.footer.about}</p>

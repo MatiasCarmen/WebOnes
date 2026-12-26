@@ -1,0 +1,17 @@
+/* Marca WebOnes v1.0 (Drive > Diseño > Colores > webones-tokens.css) */
+:root {
+  --wo-azul: #1e90d8;
+  --wo-verde: #5ec48a;
+  --wo-naranja: #f07b2e;
+  --wo-naranja-claro: #f6a46b;
+  --wo-tinta: #0e0f12;
+  --wo-noche: #070b14;
+  --wo-noche-2: #0d1424;
+  --wo-noche-3: #131c31;
+  --wo-niebla: #f3f6fa;
+  --wo-linea: #d9dee7;
+  --wo-gris: #8e98ad;
+  --wo-blanco: #ffffff;
+  --wo-degradado: linear-gradient(90deg, #1e90d8, #5ec48a);
+  --wo-fuente: 'Montserrat', Arial, system-ui, sans-serif;
+}

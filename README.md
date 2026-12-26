@@ -28,3 +28,7 @@ npm run lint
 
 - Los formularios abren el programa de correo del visitante; no hay servidor que reciba los mensajes.
 - Al publicar, el servidor debe devolver `index.html` en cualquier ruta (`/about`, `/blog`...).
+
+## Marca
+
+Los colores y la letra salen de `src/styles/brand.css`. Los logos son los SVG `webones-*` de `public/assets/images/`.
