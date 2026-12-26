@@ -19,7 +19,7 @@ function Layout() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
     const page = navigation.find((item) => item.to === pathname)
-    document.title = `${site.name} | ${page?.label ?? 'Not found'}`
+    document.title = `${site.name} | ${page?.label ?? 'Página no encontrada'}`
   }, [pathname])
 
   return (

@@ -1,8 +1,8 @@
 import { PageBanner } from '../components/PageBanner'
-import { banner, clients, whatWeDo } from '../data/services'
-import { ClientsCarousel } from '../sections/Clients'
+import { banner, included, whatWeDo } from '../data/services'
+import { ScopeCarousel } from '../sections/Scope'
 import { ServicesCards } from '../sections/ServicesCards'
-import { Specializations } from '../sections/Specializations'
+import { Prepare } from '../sections/Prepare'
 import { WhatWeDo } from '../sections/WhatWeDo'
 
 export function Services() {
@@ -11,8 +11,8 @@ export function Services() {
       <PageBanner banner={banner} />
       <WhatWeDo data={whatWeDo} />
       <ServicesCards />
-      <Specializations />
-      <ClientsCarousel images={clients} />
+      <Prepare />
+      <ScopeCarousel items={included} />
     </>
   )
 }

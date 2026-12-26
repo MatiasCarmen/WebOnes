@@ -51,11 +51,10 @@ export function Header() {
           <div className="d-flex justify-content-end">
             <ul className="list-unstyled e-p-bx">
               <li>
-                <span>Mail us:</span> {site.email}
+                <span>Correo:</span> {site.email}
               </li>
               <li>
-                <span>Call us:</span>
-                {site.header.phone}
+                <span>Ubicación:</span> {site.location}
               </li>
             </ul>
           </div>
@@ -80,7 +79,7 @@ export function Header() {
                 aria-controls="main-navigation"
                 onClick={() => setMenuOpen(!menuOpen)}
               >
-                <span className="sr-only">Toggle navigation</span>
+                <span className="sr-only">Abrir o cerrar el menú</span>
                 <span className="icon-bar icon-bar-first" />
                 <span className="icon-bar icon-bar-two" />
                 <span className="icon-bar icon-bar-three" />
@@ -98,14 +97,14 @@ export function Header() {
                         setContactOpen(true)
                       }}
                     >
-                      Get in touch
+                      Contáctanos
                     </a>
                   </div>
                 </div>
               </div>
               <nav
                 id="main-navigation"
-                aria-label="Main"
+                aria-label="Principal"
                 className="header-nav nav-dark navbar-collapse collapse justify-content-start"
               >
                 <ul className="nav navbar-nav">

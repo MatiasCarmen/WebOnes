@@ -24,7 +24,7 @@ export function ServicesIcons() {
                       <p>{item.description}</p>
                       <div className="text-left">
                         <Link to="/services" className="site-button-link">
-                          Read More
+                          Ver más
                         </Link>
                       </div>
                     </div>

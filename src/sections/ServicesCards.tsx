@@ -21,7 +21,7 @@ export function ServicesCards() {
                     <h4 className="m-t0">{item.title}</h4>
                     <p>{item.description}</p>
                     <Link to="/contact" className="site-button-link">
-                      Read More
+                      Contáctanos
                     </Link>
                     <div className="figcaption-number animate-in-to-top-content">
                       <span>{item.serial}</span>

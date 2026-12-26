@@ -7,7 +7,7 @@ export function AboutIntro() {
   return (
     <div
       className="section-full mobile-page-padding p-t80 p-b80 bg-white bg-no-repeat bg-bottom-left"
-      style={{ backgroundImage: 'url(/assets/images/background/bg-4.png)' }}
+      style={{ backgroundImage: 'url(/assets/images/webones/corrientes-claras.svg)' }}
     >
       <div className="container">
         <SectionHead title={about.title} />
@@ -19,7 +19,7 @@ export function AboutIntro() {
                 <p>{about.description}</p>
                 <div className="text-left">
                   <Link to="/about" className="site-button-secondry btn-half">
-                    <span>Read More</span>
+                    <span>Ver más</span>
                   </Link>
                 </div>
               </div>
@@ -33,7 +33,7 @@ export function AboutIntro() {
                   gap={30}
                   nav
                   dots
-                  items={about.images.map(({ image }) => (
+                  items={about.images.map((image) => (
                     <div className="item" key={image}>
                       <div className="sx-img-effect zoom-slow">
                         <Link to="/about" aria-label={about.title}>
@@ -44,7 +44,7 @@ export function AboutIntro() {
                   ))}
                 />
                 <div className="about-home-before">
-                  <img src="/assets/images/about-slider/1-ab.jpg" alt="" />
+                  <img src="/assets/images/webones/trama.svg" alt="" />
                 </div>
               </div>
             </div>

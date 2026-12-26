@@ -42,14 +42,14 @@ export function Lightbox({ images, index, onChange, onClose }: Props) {
         className="mfp-wrap mfp-gallery mfp-close-btn-in mfp-auto-cursor mfp-img-mobile mfp-ready"
         role="dialog"
         aria-modal="true"
-        aria-label="Image viewer"
+        aria-label="Visor de imágenes"
         tabIndex={-1}
         onClick={onClose}
       >
         <div className="mfp-container mfp-s-ready mfp-image-holder">
           <div className="mfp-content" onClick={(event) => event.stopPropagation()}>
             <div className="mfp-figure">
-              <button type="button" className="mfp-close" aria-label="Close" onClick={onClose}>
+              <button type="button" className="mfp-close" aria-label="Cerrar" onClick={onClose}>
                 ×
               </button>
               <figure>
@@ -74,7 +74,7 @@ export function Lightbox({ images, index, onChange, onClose }: Props) {
           <button
             type="button"
             className="mfp-arrow mfp-arrow-left mfp-prevent-close"
-            aria-label="Previous image"
+            aria-label="Imagen anterior"
             onClick={(event) => {
               event.stopPropagation()
               go(-1)
@@ -83,7 +83,7 @@ export function Lightbox({ images, index, onChange, onClose }: Props) {
           <button
             type="button"
             className="mfp-arrow mfp-arrow-right mfp-prevent-close"
-            aria-label="Next image"
+            aria-label="Imagen siguiente"
             onClick={(event) => {
               event.stopPropagation()
               go(1)

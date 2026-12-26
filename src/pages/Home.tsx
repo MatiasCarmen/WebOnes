@@ -1,11 +1,11 @@
-import { clients, team, whatWeDo } from '../data/home'
+import { included, steps, whatWeDo } from '../data/home'
 import { AboutIntro } from '../sections/AboutIntro'
-import { ClientsGrid } from '../sections/Clients'
+import { ScopeGrid } from '../sections/Scope'
 import { HeroSlider } from '../sections/HeroSlider'
 import { ProjectsCarousel } from '../sections/ProjectsCarousel'
 import { ServicesIcons } from '../sections/ServicesIcons'
-import { StatsTestimonials } from '../sections/StatsTestimonials'
-import { TeamGrid } from '../sections/Team'
+import { StatsPrinciples } from '../sections/StatsPrinciples'
+import { StepCards } from '../sections/Cards'
 import { WhatWeDo } from '../sections/WhatWeDo'
 
 export function Home() {
@@ -14,11 +14,11 @@ export function Home() {
       <HeroSlider />
       <AboutIntro />
       <WhatWeDo data={whatWeDo} />
-      <StatsTestimonials />
+      <StatsPrinciples />
       <ServicesIcons />
       <ProjectsCarousel />
-      <ClientsGrid data={clients} />
-      <TeamGrid data={team} />
+      <ScopeGrid data={included} />
+      <StepCards data={steps} />
     </>
   )
 }

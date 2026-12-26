@@ -1,9 +1,9 @@
 import { PageBanner } from '../components/PageBanner'
-import { banner, team, whatWeDo } from '../data/about'
+import { banner, solutions, whatWeDo } from '../data/about'
 import { AboutStory } from '../sections/AboutStory'
-import { Awards } from '../sections/Awards'
-import { Experts } from '../sections/Team'
-import { TestimonialsCarousel } from '../sections/TestimonialsCarousel'
+import { Method } from '../sections/Method'
+import { SolutionCards } from '../sections/Cards'
+import { WorkSteps } from '../sections/WorkSteps'
 import { WhatWeDo } from '../sections/WhatWeDo'
 
 export function About() {
@@ -12,9 +12,9 @@ export function About() {
       <PageBanner banner={banner} />
       <AboutStory />
       <WhatWeDo data={whatWeDo} />
-      <Awards />
-      <Experts data={team} />
-      <TestimonialsCarousel />
+      <Method />
+      <SolutionCards data={solutions} />
+      <WorkSteps />
     </>
   )
 }

@@ -1,7 +1,9 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties, PointerEvent } from 'react'
 import { Link } from 'react-router'
+import { HeroArt } from '../components/HeroArt'
 import { slides } from '../data/hero'
+import { networks } from '../data/site'
 
 /** Lienzo en el que está diseñado el texto; luego se escala al tamaño real. */
 function canvasFor(windowWidth: number) {
@@ -11,37 +13,35 @@ function canvasFor(windowWidth: number) {
   return { width: 480, height: 480 }
 }
 
-const networks = [
-  ['Linkedin', 'https://in.linkedin.com'],
-  ['Twitter', 'https://twitter.com'],
-  ['Facebook', 'https://www.facebook.com'],
-]
-
 function Slide({ index, leaving }: { index: number; leaving: boolean }) {
   const slide = slides[index]
   return (
-    <div
-      className={`hero-slide ${leaving ? 'is-leaving' : ''}`}
-      style={{ backgroundImage: `url(${slide.image})` }}
-      inert={leaving}
-    >
+    <div className={`hero-slide ${leaving ? 'is-leaving' : ''}`} inert={leaving}>
       <div className="hero-shade" />
       <div className="hero-border-left" />
       <div className="hero-border-bottom" />
       <div className="hero-canvas">
+        <div className="hero-art">
+          <HeroArt art={slide.art} />
+        </div>
         <div className="hero-layer hero-tag">
           <span className="hero-reveal hero-reveal-late">{slide.tag}</span>
         </div>
         <div className="hero-layer hero-title">
-          <span className="hero-reveal">{slide.title}</span>
+          <span className="hero-reveal">
+            {slide.title[0]}
+            <br />
+            {slide.title[1]} <span className="hero-accent">{slide.accent}</span>
+            <span className="hero-stop">.</span>
+          </span>
         </div>
         <div className="hero-layer hero-text">
           <span className="hero-reveal">{slide.text}</span>
         </div>
         <div className="hero-layer hero-button">
           <div className="hero-drop">
-            <Link to="/about" className="site-button btn-half">
-              <span> Read More</span>
+            <Link to="/contact" className="site-button btn-half">
+              <span> Hablemos</span>
             </Link>
           </div>
         </div>
@@ -76,6 +76,8 @@ export function HeroSlider() {
       element.style.setProperty('--canvas-width', `${canvas.width}px`)
       element.style.setProperty('--canvas-height', `${canvas.height}px`)
       element.style.setProperty('--canvas-scale', String(scale))
+      // Hueco libre por encima del texto, donde va el dibujo en móvil.
+      element.style.setProperty('--art-room', `${(element.clientHeight / scale - canvas.height) / 2}px`)
     }
     resize()
     const observer = new ResizeObserver(resize)
@@ -111,12 +113,12 @@ export function HeroSlider() {
 
       <div key={`timer-${turn}`} className="tp-bannertimer" onAnimationEnd={() => go(1)} />
 
-      <button type="button" className="tp-leftarrow tparrows metis" aria-label="Previous slide" onClick={() => go(-1)}>
+      <button type="button" className="tp-leftarrow tparrows metis" aria-label="Propuesta anterior" onClick={() => go(-1)}>
         <svg viewBox="0 0 16 16" aria-hidden="true">
           <path d="M10.5 2 4.5 8l6 6" />
         </svg>
       </button>
-      <button type="button" className="tp-rightarrow tparrows metis" aria-label="Next slide" onClick={() => go(1)}>
+      <button type="button" className="tp-rightarrow tparrows metis" aria-label="Propuesta siguiente" onClick={() => go(1)}>
         <svg viewBox="0 0 16 16" aria-hidden="true">
           <path d="m5.5 2 6 6-6 6" />
         </svg>
@@ -124,10 +126,10 @@ export function HeroSlider() {
 
       <div className="slide-left-social">
         <ul className="clearfix">
-          {networks.map(([name, url]) => (
-            <li key={name}>
-              <a href={url} className="sx-title-swip" data-hover={name}>
-                {name}
+          {networks.map(({ label, url }) => (
+            <li key={label}>
+              <a href={url} className="sx-title-swip" data-hover={label} target="_blank" rel="noreferrer">
+                {label}
               </a>
             </li>
           ))}

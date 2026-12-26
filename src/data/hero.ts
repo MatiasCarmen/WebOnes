@@ -1,8 +1,24 @@
-const text =
-  'Right design and right ideas matter a lot of in interior design business. a style that makes a statement.'
-
+/** Portada: `accent` es la palabra final en color y `art` el dibujo de la derecha. */
 export const slides = [
-  { image: '/assets/images/main-slider/slider1/slide3.jpg', tag: 'Variety', title: 'Flooring for Any Interior site', text },
-  { image: '/assets/images/main-slider/slider1/slide1.jpg', tag: 'Modish', title: 'Highest Quality Kitchen Solutions', text },
-  { image: '/assets/images/main-slider/slider1/slide2.jpg', tag: 'Reliable', title: 'Professionals you can rely on', text },
-]
+  {
+    art: 'power',
+    tag: 'Ingeniería de software',
+    title: ['Pon tu negocio', 'en'],
+    accent: 'ON',
+    text: 'Desarrollo de software a medida, automatización de procesos y consultoría tecnológica.',
+  },
+  {
+    art: 'ribbon',
+    tag: 'Software a medida',
+    title: ['Diseña para tu', ''],
+    accent: 'operación',
+    text: 'Aplicaciones web y sistemas a medida para gestionar las operaciones de tu empresa.',
+  },
+  {
+    art: 'squares',
+    tag: 'Procesos y tecnología',
+    title: ['Haz más claro', 'el'],
+    accent: 'proceso',
+    text: 'Conecta herramientas y revisa qué mejorar, integrar o reemplazar.',
+  },
+] as const

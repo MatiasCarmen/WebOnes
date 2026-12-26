@@ -104,6 +104,19 @@ button.scroltop.is-visible {
   border: 0;
 }
 
+/* Recuadros de texto del alcance */
+.scope-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  padding: 20px;
+  background: var(--wo-blanco);
+  color: var(--wo-tinta);
+}
+.scope-tile strong { font-weight: 600; }
+.scope-tile:hover strong { opacity: 0.25; }
+
 /* Carruseles */
 .owl-carousel .owl-stage {
   touch-action: pan-y;
@@ -121,7 +134,7 @@ button.scroltop.is-visible {
 .hero-slide {
   position: absolute;
   inset: 0;
-  background: #f8f8f8 center / cover no-repeat;
+  background: var(--wo-noche);
   animation: hero-fade 0.3s both;
 }
 .hero-shade,
@@ -131,7 +144,9 @@ button.scroltop.is-visible {
   inset: 0;
 }
 .hero-shade {
-  background: rgba(0, 0, 0, 0.7);
+  background:
+    radial-gradient(ellipse 38% 70% at 77% 48%, #063c3a85, transparent),
+    radial-gradient(ellipse 32% 56% at 57% 42%, #0a3265a1, transparent);
   animation: hero-fade 1.5s 0.15s cubic-bezier(0.455, 0.03, 0.515, 0.955) both;
 }
 .hero-border-left { border-left: 40px solid var(--wo-niebla); }
@@ -148,7 +163,7 @@ button.scroltop.is-visible {
 }
 .hero-layer {
   position: absolute;
-  left: 50px;
+  left: 79px;
   color: #fff;
   font-family: var(--wo-fuente);
 }
@@ -164,7 +179,7 @@ button.scroltop.is-visible {
 }
 .hero-title {
   top: 190px;
-  left: 46px;
+  left: 75px;
   width: 700px;
   font-size: 64px;
   line-height: 80px;
@@ -182,6 +197,76 @@ button.scroltop.is-visible {
   line-height: 30px;
   overflow: hidden;
   transform: translateY(-50%);
+}
+
+/* Dibujo de la derecha */
+.hero-art {
+  position: absolute;
+  top: 78px;
+  right: 10px;
+  width: 530px;
+}
+.hero-art svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.hero-drawing {
+  animation: hero-drawing 0.9s 0.3s cubic-bezier(0.21, 0.74, 0.12, 1) both;
+}
+@keyframes hero-drawing {
+  from { opacity: 0; transform: translateX(26px) scale(0.88); }
+  to { opacity: 1; transform: none; }
+}
+.hero-accent {
+  background: linear-gradient(105deg, #45abef, #61d99a);
+  background-clip: text;
+  color: transparent;
+}
+.hero-stop { color: var(--wo-naranja); }
+
+/* El símbolo de WebOnes: sale apagado, baja el botón y la luz recorre el aro. */
+.power { --power-start: 1.3s; }
+.power-off {
+  opacity: 0.32;
+  animation: power-dim 0.6s calc(var(--power-start) + 0.8s) both;
+}
+.power-pin { animation: power-press 0.65s calc(var(--power-start) - 0.4s) cubic-bezier(0.34, 1.4, 0.5, 1) both; }
+.power-pin-on { animation: power-light 0.35s calc(var(--power-start) - 0.05s) both; }
+.power-filament {
+  stroke-dasharray: 1;
+  animation: power-draw 1.2s cubic-bezier(0.45, 0.05, 0.35, 1) both;
+}
+.power-glow { animation: power-glow 0.9s calc(var(--power-start) + 0.7s) both; }
+.power-aura { animation: power-aura 1.4s calc(var(--power-start) + 0.7s) ease-out both; }
+.power-pixel { animation: power-light 0.25s both; }
+.power-sparks { animation: power-light 0.8s calc(var(--power-start) + 1.2s) both; }
+.power-particles { animation: power-light 1.6s calc(var(--power-start) + 0.8s) both; }
+.power-currents { animation: power-light 1.6s calc(var(--power-start) + 0.4s) both; }
+.power-pulse {
+  opacity: 0;
+  animation: power-pulse 2s calc(var(--power-start) + 1.4s) ease-in-out 3;
+}
+@keyframes power-dim { to { opacity: 0; } }
+@keyframes power-light { from { opacity: 0; } to { opacity: 1; } }
+@keyframes power-glow { from { opacity: 0; } to { opacity: 0.2; } }
+@keyframes power-press {
+  from { transform: translateY(-26px); }
+  to { transform: translateY(0); }
+}
+@keyframes power-draw {
+  0% { stroke-dashoffset: 1; visibility: hidden; }
+  1% { visibility: visible; }
+  100% { stroke-dashoffset: 0; visibility: visible; }
+}
+@keyframes power-aura {
+  0% { opacity: 0; }
+  45% { opacity: 1; }
+  100% { opacity: 0.54; }
+}
+@keyframes power-pulse {
+  from { opacity: 0.8; stroke-dashoffset: 100; }
+  to { opacity: 0.8; stroke-dashoffset: 0; }
 }
 
 /* Un bloque blanco cruza el texto y lo descubre. */
@@ -223,12 +308,12 @@ button.scroltop.is-visible {
   to { opacity: 1; }
 }
 @keyframes hero-appear {
-  0% { color: transparent; }
-  50%, 100% { color: #fff; }
+  0% { visibility: hidden; }
+  50%, 100% { visibility: visible; }
 }
 @keyframes hero-disappear {
-  0% { color: #fff; }
-  50%, 100% { color: transparent; }
+  0% { visibility: visible; }
+  50%, 100% { visibility: hidden; }
 }
 @keyframes hero-block {
   0% { transform: scaleX(0); transform-origin: left; }
@@ -290,6 +375,7 @@ button.scroltop.is-visible {
   .hero-title { width: 600px; font-size: 54px; line-height: 70px; }
   .hero-text { top: calc(50% + 60px); }
   .hero-button { top: calc(50% + 140px); }
+  .hero-art { top: 70px; right: 0; width: 410px; }
 }
 @media (max-width: 778px) {
   .hero-border-bottom { display: none; }
@@ -301,13 +387,24 @@ button.scroltop.is-visible {
   .hero-text,
   .hero-button { transform: translate(-50%, -50%); }
   .hero-tag { font-size: 20px; }
+  /* En pantallas estrechas el dibujo va encima del texto. */
+  .hero-art {
+    --room: calc(var(--art-room) + 130px);
+    top: auto;
+    right: auto;
+    bottom: calc(100% - 140px);
+    left: 50%;
+    width: min(360px, calc(var(--room) * 1.066));
+    transform: translateX(-50%);
+  }
   .hero-title { width: 500px; font-size: 44px; line-height: 60px; }
   .hero-text { top: calc(50% + 50px); width: 500px; }
   .hero .tparrows { width: 40px; height: 40px; }
   .hero .tp-rightarrow { transform: translate(-50px, -50px); }
 }
 @media (max-width: 480px) {
-  .hero-tag { top: 100px; width: 380px; font-size: 16px; line-height: 22px; }
+  .hero-art { --room: calc(var(--art-room) + 80px); bottom: calc(100% - 92px); }
+  .hero-tag { top: 100px; width: 380px; font-size: 16px; line-height: 22px; letter-spacing: 4px; }
   .hero-title { top: 150px; width: 380px; font-size: 34px; line-height: 50px; }
   .hero-text { top: calc(50% + 70px); width: 380px; font-size: 16px; }
   .hero-button { top: calc(50% + 150px); }

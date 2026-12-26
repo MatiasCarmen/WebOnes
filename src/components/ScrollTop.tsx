@@ -14,7 +14,7 @@ export function ScrollTop() {
     <button
       type="button"
       className={`scroltop ${visible ? 'is-visible' : ''}`}
-      aria-label="Back to top"
+      aria-label="Volver arriba"
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
     >
       <span className="fa fa-angle-up relative" id="btn-vibrate" />

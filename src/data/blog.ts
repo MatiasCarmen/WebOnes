@@ -1,57 +1,29 @@
 export const banner = {
-  image: '/assets/images/banner/7.jpg',
+  image: '/assets/images/webones/cabecera-2.svg',
   title: 'Blog',
-  description: 'The essence of interior design will always be about people and how they live. It is about the realities of what makes for an attractive, civilized.',
-  page: 'Blog'
+  description: 'Automatización, chatbots y tecnología para empresas: lo que publicamos en LinkedIn.',
+  page: 'Blog',
 }
 
+const post = (id: string, day: string, month: string, image: string, title: string) => ({
+  url: `https://www.linkedin.com/feed/update/urn:li:activity:${id}/`,
+  image: `/assets/images/blog/linkedin/${image}.jpg`,
+  day,
+  month,
+  year: '2026',
+  author: 'Web-OnesCorp',
+  title,
+})
+
+/** Publicaciones de LinkedIn, de la más nueva a la más antigua. */
 export const posts = [
-  {
-    image: '/assets/images/blog/blog-grid/pic4.jpg',
-    day: '05',
-    month: 'Sept',
-    author: 'John',
-    comments: '05',
-    title: 'We’ll nail your next project, because nobody wants...'
-  },
-  {
-    image: '/assets/images/blog/blog-grid/pic1.jpg',
-    day: '25',
-    month: 'Sept',
-    author: 'John',
-    comments: '05',
-    title: 'Helping you and your house become better acquainted.'
-  },
-  {
-    image: '/assets/images/blog/blog-grid/pic2.jpg',
-    day: '26',
-    month: 'Sept',
-    author: 'John',
-    comments: '05',
-    title: 'Creating quality urban lifestyles, building...'
-  },
-  {
-    image: '/assets/images/blog/blog-grid/pic3.jpg',
-    day: '16',
-    month: 'Sept',
-    author: 'John',
-    comments: '03',
-    title: 'When it comes to your house, don’t mess...'
-  },
-  {
-    image: '/assets/images/blog/blog-grid/pic4.jpg',
-    day: '18',
-    month: 'Sept',
-    author: 'John',
-    comments: '05',
-    title: 'Don’t get framed by the competition, trust our...'
-  },
-  {
-    image: '/assets/images/blog/blog-grid/pic5.jpg',
-    day: '15',
-    month: 'Sept',
-    author: 'John',
-    comments: '02',
-    title: 'We’re the construction kings, building up great...'
-  }
+  post('7542212568413573120', '25', 'Dic', 'navidad', 'Que esta Navidad nos encuentre unidos por lo más valioso'),
+  post('7538588893177184256', '15', 'Dic', 'tareas-manuales', '¿Cuánto tiempo pierde tu equipo en tareas que un software podría hacer?'),
+  post('7538226354140418048', '14', 'Dic', 'facturas', '¿Cuántas facturas digita tu equipo cada mes?'),
+  post('7537139153575063554', '11', 'Dic', 'automatizacion-areas', 'La automatización ya no es exclusiva de las grandes industrias'),
+  post('7536776739717562368', '10', 'Dic', 'robotica-articulo', 'Automatizar no es reemplazar personas'),
+  post('7535689810733232128', '07', 'Dic', 'chatbots-carrusel', '¿Tu equipo está resolviendo problemas o respondiendo las mismas preguntas de siempre?'),
+  post('7534240246033678336', '03', 'Dic', 'chatbots-24-7', '¿Tu empresa responde cuando los clientes lo necesitan?'),
+  post('7533877652450050048', '02', 'Dic', 'chatbots-articulo', 'Un chatbot no reemplaza a tu equipo'),
+  post('7530982347832246272', '24', 'Nov', 'blockchain', '¿Qué es realmente blockchain y cuándo vale la pena usarlo en una empresa?'),
 ]

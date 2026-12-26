@@ -4,14 +4,6 @@ import { Lightbox } from '../components/Lightbox'
 import { SectionHead } from '../components/SectionHead'
 import { projects } from '../data/home'
 
-const filters = [
-  { id: 'all', label: 'All' },
-  { id: 'col-one', label: 'Bathroom' },
-  { id: 'col-two', label: 'Decoration' },
-  { id: 'col-three', label: 'Kitchen' },
-  { id: 'col-four', label: 'Living room' },
-]
-
 export function ProjectsCarousel() {
   const [filter, setFilter] = useState('all')
   const [openImage, setOpenImage] = useState<number | null>(null)
@@ -27,7 +19,7 @@ export function ProjectsCarousel() {
           <div className="container">
             <div className="text-center clearfix filter-pos-right shadow m-b30">
               <ul className="btn-filter-wrap">
-                {filters.map(({ id, label }) => (
+                {projects.filters.map(({ id, label }) => (
                   <li
                     key={id}
                     role="button"
@@ -56,7 +48,7 @@ export function ProjectsCarousel() {
                 visible={{ 0: 1, 540: 2, 768: 3, 1136: 4, 1366: 5 }}
                 gap={30}
                 nav
-                navText={['Prev', 'Next']}
+                navText={['Anterior', 'Siguiente']}
                 items={visible.map((project, i) => (
                   <div className="item fadingcol overflow-hide" key={project.image}>
                     <div className="sx-box image-hover-block">
@@ -70,7 +62,7 @@ export function ProjectsCarousel() {
                       <a
                         className="mfp-link"
                         href={project.image}
-                        aria-label={`Enlarge: ${project.title}`}
+                        aria-label={`Ampliar: ${project.title}`}
                         onClick={(event) => {
                           event.preventDefault()
                           setOpenImage(i)

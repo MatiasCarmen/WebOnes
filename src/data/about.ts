@@ -1,148 +1,90 @@
+import { work } from './shared'
+
+const images = '/assets/images/webones'
+
 export const banner = {
-  image: '/assets/images/banner/5.jpg',
-  title: 'About Company',
-  description: 'The essence of interior design will always be about people and how they live. It is about the realities of what makes for an attractive, civilized.',
-  page: 'About us'
+  image: `${images}/cabecera-1.svg`,
+  title: 'Ponemos la ingeniería al servicio del negocio',
+  description: 'Somos una consultora de ingeniería de sistemas y desarrollo de software.',
+  page: 'Nosotros',
 }
 
 export const about = {
-  image: '/assets/images/background/bg5.jpg',
-  title: 'Our floors are designed to last a lifetime',
-  description: 'Since 1999, we have been providing great flooring solutions and customer service for homeowners and commercial clients. among flooring materials, none is more elegant and luxurious than natural stone.'
+  image: `${images}/fondo-corrientes.svg`,
+  title: 'Empezamos por escuchar a quienes usan las herramientas a diario',
+  description:
+    'Buscamos entender dónde se pierde tiempo o información. Antes de desarrollar, acordamos qué debe cambiar, cómo probarlo y quién se hará cargo del sistema.',
 }
 
-export const whatWeDo = {
-  title: 'What We do',
-  work: [
-    {
-      image: '/assets/images/pic1.jpg',
-      title: 'Interior Design',
-      serial: '01'
-    },
-    {
-      image: '/assets/images/pic2.jpg',
-      title: 'Architectur',
-      serial: '02'
-    },
-    {
-      image: '/assets/images/pic3.jpg',
-      title: 'Floor Plan',
-      serial: '03'
-    }
-  ],
-  subtitle: '',
-  description: ''
-}
+export const whatWeDo = { title: 'Servicios', work, subtitle: '', description: '' }
 
-export const awards = {
-  title: 'We Achieved',
-  achievements: [
+export const method = {
+  title: 'Cómo trabajamos',
+  steps: [
     {
       day: '01',
-      month: 'Oct',
-      years: '2013',
-      title: 'Global Kitchen and Bath',
-      description: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry.'
+      month: 'Criterio',
+      group: 'Trabajo',
+      title: 'Entender',
+      description: 'Entender el proceso antes de proponer una herramienta.',
     },
     {
-      day: '20',
-      month: 'Mar',
-      years: '2014',
-      title: 'Kitchen & Bath Gallery',
-      description: 'A multitask profession which creates any land in beautiful creation'
+      day: '01',
+      month: 'Paso',
+      group: 'Cotización',
+      title: 'Preparar',
+      description: 'Describe el proceso, sus usuarios y el cambio esperado.',
     },
     {
-      day: '28',
-      month: 'Aug',
-      years: '2014',
-      title: 'International Fine Art',
-      description: 'Don’t know how to go with plan, give everything to interior design with calm.'
+      day: '02',
+      month: 'Criterio',
+      group: 'Trabajo',
+      title: 'Acordar',
+      description: 'Acordar el alcance y cómo revisar el resultado.',
     },
     {
-      day: '20',
-      month: 'Oct',
-      years: '2015',
-      title: 'Newyork Creative Art',
-      description: 'Every work has its professional which can perform their task with all the best standards.'
+      day: '02',
+      month: 'Paso',
+      group: 'Cotización',
+      title: 'Revisar',
+      description: 'El equipo revisa el alcance y las condiciones del trabajo.',
     },
     {
-      day: '27',
-      month: 'Nov',
-      years: '2015',
-      title: 'Building Center of UAE',
-      description: 'Giving your home a new style every style. good design for good moments.'
+      day: '03',
+      month: 'Criterio',
+      group: 'Trabajo',
+      title: 'Documentar',
+      description: 'Documentar el uso y la responsabilidad sobre el sistema.',
     },
     {
-      day: '07',
-      month: 'Mar',
-      years: '2016',
-      title: 'Art Contest in USA',
-      description: 'Interior design, a fine line with more shine a design gives you, your deam house'
+      day: '03',
+      month: 'Paso',
+      group: 'Cotización',
+      title: 'Proponer',
+      description: 'Tras confirmar el alcance, se comparte una propuesta.',
     },
-    {
-      day: '19',
-      month: 'July',
-      years: '2017',
-      title: 'Asia Creative Competition',
-      description: 'Give your consent, we design a perfect bend choose the style, we complete with our file'
-    },
-    {
-      day: '27',
-      month: 'May',
-      years: '2018',
-      title: 'Center of Gloucester',
-      description: 'Scrambled it to make a type specimen book. remaining essentially.'
-    }
-  ]
+  ],
 }
 
-export const team = {
-  title: 'Our Experts',
-  team: [
-    {
-      image: '/assets/images/our-team5/1.jpg',
-      name: 'Johnny Jackman',
-      role: 'Architect'
-    },
-    {
-      image: '/assets/images/our-team5/2.jpg',
-      name: 'Daniel Rickman',
-      role: 'Architect'
-    },
-    {
-      image: '/assets/images/our-team5/3.jpg',
-      name: 'Mark Norwich',
-      role: 'Architect'
-    }
-  ]
+export const solutions = {
+  title: 'Soluciones',
+  title2: 'Procesos',
+  items: [
+    { image: `${images}/solucion-1-3.svg`, name: 'Gestión de pedidos', role: 'Solicitud · Validación · Entrega' },
+    { image: `${images}/solucion-2-2.svg`, name: 'Aprobación de compras', role: 'Requisición · Aprobación · Orden de compra' },
+    { image: `${images}/solucion-3-1.svg`, name: 'Reportes de gestión', role: 'Fuentes · Consolidación · Panel de control' },
+  ],
 }
 
-export const testimonials = {
-  title: 'Testimonial',
-  testimonials: [
-    {
-      image: '/assets/images/testimonials/pic1.jpg',
-      role: 'Architect',
-      name: 'Rosalina D. William',
-      quotes: 'Great theme, just what we were looking for. Easy to install, easy to navigate. Well documented. Really enjoyed the support.'
-    },
-    {
-      image: '/assets/images/testimonials/pic2.jpg',
-      role: 'Architect',
-      name: 'Mitchal Jhon',
-      quotes: 'Amazing fast and reliable customer support! The team of willing to go mile for customer service! Thanks!'
-    },
-    {
-      image: '/assets/images/testimonials/pic3.jpg',
-      role: 'Interior designer',
-      name: 'Barney Smith',
-      quotes: 'Great theme, just what we were looking for. Easy to install, easy to navigate. Well documented. Really enjoyed the support.'
-    },
-    {
-      image: '/assets/images/testimonials/pic4.jpg',
-      role: 'Architect',
-      name: 'Rosalina D. William',
-      quotes: 'Amazing fast and reliable customer support! The team of willing to go mile for customer service! Thanks!'
-    }
-  ]
+const notes = [
+  ['Desarrollo de software', ['Alcance', 'Acordamos usuarios y tareas.'], ['Diseño', 'Probamos el recorrido principal.'], ['Entrega', 'Entregamos sistema y documentación.']],
+  ['Automatización', ['Entrada', 'Identificamos datos de entrada.'], ['Regla', 'Aplicamos reglas acordadas.'], ['Excepción', 'Guardamos casos para revisión.']],
+  ['Consultoría', ['Diagnóstico', 'Revisamos sistemas y dependencias.'], ['Prioridad', 'Ordenamos riesgos e impacto.'], ['Plan', 'Definimos siguientes pasos.']],
+] as const
+
+export const workSteps = {
+  title: 'Pasos de trabajo',
+  items: notes.flatMap(([service, ...steps], i) =>
+    steps.map(([name, text]) => ({ image: `${images}/icono-${i + 1}.svg`, role: service, name, text })),
+  ),
 }

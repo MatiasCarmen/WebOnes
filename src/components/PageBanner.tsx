@@ -22,7 +22,7 @@ export function PageBanner({ banner }: { banner: Banner }) {
       className="sx-bnr-inr overlay-wraper bg-parallax bg-top-center"
       style={{ backgroundImage: `url(${banner.image})` }}
     >
-      <div className="overlay-main bg-black opacity-07" />
+      <div className="overlay-main bg-black opacity-03" />
       <div className="container">
         <div className="sx-bnr-inr-entry">
           <div className="banner-title-outer">
@@ -34,7 +34,7 @@ export function PageBanner({ banner }: { banner: Banner }) {
           <div>
             <ul className="sx-breadcrumb breadcrumb-style-2">
               <li>
-                <Link to="/">Home</Link>
+                <Link to="/">Inicio</Link>
               </li>
               <li>{banner.page}</li>
             </ul>

@@ -1,236 +1,138 @@
+import { scope, work } from './shared'
+
+const images = '/assets/images/webones'
+
 export const about = {
-  title: 'About us',
-  subtitle: 'We are competitive in architecture solutions',
-  description: 'Landscape design is a process of developing practical and pleasing outdoor living space. there are six principles of design that have been used by artists for centuries throughout all art forms, painting and floral design.',
-  images: [
-    {
-      image: '/assets/images/about-slider/1.jpg'
-    },
-    {
-      image: '/assets/images/about-slider/2.jpg'
-    },
-    {
-      image: '/assets/images/about-slider/3.jpg'
-    },
-    {
-      image: '/assets/images/about-slider/4.jpg'
-    },
-    {
-      image: '/assets/images/about-slider/5.jpg'
-    }
-  ]
+  title: 'Nosotros',
+  subtitle: 'WebOnes, desde Perú',
+  description:
+    'Somos una consultora de ingeniería de sistemas y desarrollo de software. Trabajamos con quienes usan las herramientas a diario para entender dónde se pierde tiempo o información.',
+  images: ['arte-1', 'arte-2', 'arte-3', 'arte-4'].map((name) => `${images}/${name}.svg`),
 }
 
 export const whatWeDo = {
-  title: 'What We do',
-  work: [
-    {
-      image: '/assets/images/pic1.jpg',
-      title: 'Interior Design',
-      serial: '01'
-    },
-    {
-      image: '/assets/images/pic2.jpg',
-      title: 'Architectur',
-      serial: '02'
-    },
-    {
-      image: '/assets/images/pic3.jpg',
-      title: 'Floor Plan',
-      serial: '03'
-    }
-  ],
-  subtitle: 'We present the idea with impressive details.',
-  description: 'Vivid colors and abstract patterns, combined with unique uses of light, textures, and space, create an outdoor space that magnifies...'
+  title: 'Servicios',
+  work,
+  subtitle: 'Primero entendemos el proceso.',
+  description:
+    'Antes de desarrollar, acordamos qué debe cambiar, cómo probarlo y quién se hará cargo del sistema.',
 }
 
-export const testimonials = {
-  experience: {
-    title: 'Infographic',
-    items: [
-      {
-        count: '24',
-        title: 'Years of Experience'
-      },
-      {
-        count: '340',
-        title: 'Project Taken'
-      },
-      {
-        count: '86',
-        title: 'Awards Won'
-      },
-      {
-        count: '36',
-        title: 'Twitter Followers'
-      }
-    ]
-  },
-  testimonials: {
-    title: 'Testimonial',
-    content: [
-      {
-        image: '/assets/images/testimonials/pic1.jpg',
-        name: 'Rosalina D. William',
-        role: 'Architect',
-        quote: '“Amazing fast and reliable customer support! The team of developers are willing to go mile for customer service! Thanks! which was created for the bliss of souls like mine. I am so happy, my dear friend, so absorbed in the exquisite sense of me.”'
-      },
-      {
-        image: '/assets/images/testimonials/pic2.jpg',
-        name: 'Mitchal Jhon',
-        role: 'Architect',
-        quote: '“Amazing fast and reliable customer support! The team of developers are willing to go mile for customer service! Thanks! which was created for the bliss of souls like mine. I am so happy, my dear friend, so absorbed in the exquisite sense of me.”'
-      },
-      {
-        image: '/assets/images/testimonials/pic3.jpg',
-        name: 'Barney Smith',
-        role: 'Interior designer',
-        quote: '“Great theme, just what we were looking for. Easy to install, easy to navigate. Well documented. Really enjoyed the support. which was created for the bliss of souls like mine. I am so happy, my dear friend, so absorbed in the exquisite sense of me.”'
-      },
-      {
-        image: '/assets/images/testimonials/pic4.jpg',
-        name: 'Rosalina D. William',
-        role: 'Architect',
-        quote: '“Great theme, just what we were looking for. Easy to install, easy to navigate. Well documented. Really enjoyed the support. which was created for the bliss of souls like mine. I am so happy, my dear friend, so absorbed in the exquisite sense of me.”'
-      },
-      {
-        image: '/assets/images/testimonials/pic3.jpg',
-        name: 'Rosalina D. William',
-        role: 'CEO, Intearch',
-        quote: '“Great theme, just what we were looking for. Easy to install, easy to navigate. Well documented. Really enjoyed the support. which was created for the bliss of souls like mine. I am so happy, my dear friend, so absorbed in the exquisite sense of me.”'
-      }
-    ]
-  }
+export const stats = {
+  title: 'En cifras',
+  items: [
+    { count: 2026, title: 'Año de fundación' },
+    { count: 3, title: 'Áreas de servicio' },
+    { count: 3, title: 'Soluciones de ejemplo' },
+    { count: 3, title: 'Pasos para cotizar' },
+  ],
+}
+
+export const principles = {
+  title: 'Criterios',
+  items: [
+    {
+      image: `${images}/icono-1.svg`,
+      name: 'Entender',
+      role: 'Criterio 01',
+      quote: 'Entender el proceso antes de proponer una herramienta.',
+    },
+    {
+      image: `${images}/icono-2.svg`,
+      name: 'Acordar',
+      role: 'Criterio 02',
+      quote: 'Acordar el alcance y cómo revisar el resultado.',
+    },
+    {
+      image: `${images}/icono-3.svg`,
+      name: 'Documentar',
+      role: 'Criterio 03',
+      quote: 'Documentar el uso y la responsabilidad sobre el sistema.',
+    },
+  ],
 }
 
 export const services = {
-  title: 'All Services',
-  title2: 'Services',
+  title: 'Qué hacemos',
+  title2: 'Servicios',
   services: [
     {
       serial: '01',
-      icon: 'flaticon-sketch',
-      title: 'Plans and Projects',
-      description: 'We provide a range of architectural 3D modeling services to our customers to aid the design, planning and...'
+      icon: 'fa fa-code',
+      title: 'Desarrollo de software',
+      description: 'Aplicaciones web y sistemas a medida para gestionar las operaciones de tu empresa.',
     },
     {
       serial: '02',
-      icon: 'flaticon-stairs',
-      title: 'Interior',
-      description: 'Analysis and planning services that help both the client and architects to work out the forthcoming project...'
+      icon: 'fa fa-cogs',
+      title: 'Automatización',
+      description: 'Conectamos tus herramientas para evitar registros duplicados y tareas manuales.',
     },
     {
       serial: '03',
-      icon: 'flaticon-window',
-      title: 'Exterior',
-      description: 'We offer comprehensive Architectural Engineering Services including Interior design, Master planning, 3D modeling...'
+      icon: 'fa fa-compass',
+      title: 'Consultoría tecnológica',
+      description: 'Evaluamos tus sistemas y te ayudamos a decidir qué mejorar, integrar o reemplazar.',
     },
     {
       serial: '04',
-      icon: 'flaticon-skyline',
-      title: 'Architecture',
-      description: 'Project management is the process by which our team plans and executes your project. We will develop it...'
+      icon: 'fa fa-shopping-basket',
+      title: 'Gestión de pedidos',
+      description: 'Reúne ventas y operaciones en un solo flujo, con responsable, estado y fecha de entrega.',
     },
     {
       serial: '05',
-      icon: 'flaticon-bed',
-      title: 'Furniture',
-      description: 'Our team also provides consultations on all architectural issues, even if you need specific info about working...'
+      icon: 'fa fa-check-square-o',
+      title: 'Aprobación de compras',
+      description: 'Define quién autoriza cada compra según el importe y consulta el motivo de cada decisión.',
     },
     {
       serial: '06',
-      icon: 'flaticon-door',
-      title: 'Decoration',
-      description: 'We combine Interior and Exterior Design services and often provide them as a single solution. It helps us...'
-    }
-  ]
+      icon: 'fa fa-bar-chart',
+      title: 'Reportes de gestión',
+      description: 'Consolida datos de distintas áreas y revisa los indicadores sin preparar un archivo cada semana.',
+    },
+  ],
 }
+
+const solutions = [
+  { id: 'pedidos', name: 'Gestión de pedidos', steps: ['Solicitud', 'Validación', 'Entrega'] },
+  { id: 'compras', name: 'Aprobación de compras', steps: ['Requisición', 'Aprobación', 'Orden de compra'] },
+  { id: 'reportes', name: 'Reportes de gestión', steps: ['Fuentes', 'Consolidación', 'Panel de control'] },
+]
 
 export const projects = {
-  title: 'All Projects',
-  projects: [
-    {
-      category: 'col-one',
-      title: 'Chair Furniture',
-      place: 'Muscat, Sultanate of Oman',
-      image: '/assets/images/projects/portrait/pic1.jpg'
-    },
-    {
-      category: 'col-two',
-      title: 'Chair Furniture',
-      place: 'Muscat, Sultanate of Oman',
-      image: '/assets/images/projects/portrait/pic2.jpg'
-    },
-    {
-      category: 'col-three',
-      title: 'Chair Furniture',
-      place: 'Muscat, Sultanate of Oman',
-      image: '/assets/images/projects/portrait/pic3.jpg'
-    },
-    {
-      category: 'col-four',
-      title: 'Chair Furniture',
-      place: 'Muscat, Sultanate of Oman',
-      image: '/assets/images/projects/portrait/pic4.jpg'
-    },
-    {
-      category: 'col-three',
-      title: 'Chair Furniture',
-      place: 'Muscat, Sultanate of Oman',
-      image: '/assets/images/projects/portrait/pic5.jpg'
-    },
-    {
-      category: 'col-two',
-      title: 'Chair Furniture',
-      place: 'Muscat, Sultanate of Oman',
-      image: '/assets/images/projects/portrait/pic6.jpg'
-    },
-    {
-      category: 'col-one',
-      title: 'Chair Furniture',
-      place: 'Muscat, Sultanate of Oman',
-      image: '/assets/images/projects/portrait/pic7.jpg'
-    }
-  ]
+  title: 'Soluciones',
+  filters: [{ id: 'all', label: 'Todas' }, ...solutions.map(({ id, name }) => ({ id, label: name }))],
+  projects: solutions.flatMap((solution, s) =>
+    solution.steps.map((step, p) => ({
+      category: solution.id,
+      title: step,
+      place: `${solution.name} · Paso ${p + 1}`,
+      image: `${images}/solucion-${s + 1}-${p + 1}.svg`,
+    })),
+  ),
 }
 
-export const clients = {
-  title: 'Our Clients',
-  title2: 'Clients',
-  clients: [
-    '/assets/images/client-logo/logo1.png',
-    '/assets/images/client-logo/logo2.png',
-    '/assets/images/client-logo/logo3.png',
-    '/assets/images/client-logo/logo4.png',
-    '/assets/images/client-logo/logo5.png',
-    '/assets/images/client-logo/logo6.png',
-    '/assets/images/client-logo/logo7.png',
-    '/assets/images/client-logo/logo8.png'
-  ]
-}
+export const included = { title: 'Qué incluye', title2: 'Alcance', items: scope }
 
-export const team = {
-  title: 'Super Team',
-  team: [
+export const steps = {
+  title: 'Cómo cotizamos',
+  items: [
     {
-      image: '/assets/images/our-team5/1.jpg',
-      name: 'Johnny Jackman',
-      role: 'Architect'
+      image: `${images}/servicio-vertical-1.svg`,
+      name: 'Preparar',
+      role: 'Describe el proceso, sus usuarios y el cambio esperado.',
     },
     {
-      image: '/assets/images/our-team5/2.jpg',
-      name: 'Daniel Rickman',
-      role: 'Architect'
+      image: `${images}/servicio-vertical-3.svg`,
+      name: 'Revisar',
+      role: 'El equipo revisa el alcance y las condiciones del trabajo.',
     },
     {
-      image: '/assets/images/our-team5/3.jpg',
-      name: 'Mark Norwich',
-      role: 'Architect'
+      image: `${images}/servicio-vertical-2.svg`,
+      name: 'Proponer',
+      role: 'Tras confirmar el alcance, se comparte una propuesta.',
     },
-    {
-      image: '/assets/images/our-team5/4.jpg',
-      name: 'Nich Jonas',
-      role: 'Architect'
-    }
-  ]
+  ],
 }

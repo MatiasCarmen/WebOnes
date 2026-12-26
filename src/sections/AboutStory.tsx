@@ -19,7 +19,7 @@ export function AboutStory() {
                 <p>{about.description}</p>
                 <div className="text-left">
                   <Link to="/services" className="site-button-link">
-                    Read More
+                    Ver servicios
                   </Link>
                 </div>
               </div>

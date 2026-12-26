@@ -10,7 +10,7 @@ export function Faq() {
       <div className="section-full p-t80 p-b80 inner-page-padding">
         <div className="container">
           <div className="faq-1">
-            <SectionHead title="FAQ" />
+            <SectionHead title="Preguntas" />
             <div className="row">
               <div className="col-md-6 faq-list">
                 {highlights.map((item) => (

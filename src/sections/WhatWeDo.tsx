@@ -19,7 +19,7 @@ export function WhatWeDo({ data }: Props) {
       <div className="container right-half-bg-image-outer">
         <div
           className="right-half-bg-image bg-parallax bg-fixed bg-top-right"
-          style={{ backgroundImage: 'url(/assets/images/background/bg-2.jpg)' }}
+          style={{ backgroundImage: 'url(/assets/images/webones/fondo-corrientes.svg)' }}
         />
         <SectionHead title={data.title} />
         <div className="section-content">
@@ -51,7 +51,7 @@ export function WhatWeDo({ data }: Props) {
                     <p>{data.description}</p>
                     <div className="text-left">
                       <Link to="/about" className="site-button-link">
-                        Read More
+                        Conoce WebOnes
                       </Link>
                     </div>
                   </div>

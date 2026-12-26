@@ -1,98 +1,75 @@
+import { scope, work } from './shared'
+
+const images = '/assets/images/webones'
+
 export const banner = {
-  image: '/assets/images/banner/6.jpg',
-  title: 'Services',
-  description: 'The essence of interior design will always be about people and how they live. It is about the realities of what makes for an attractive, civilized.',
-  page: 'Services'
+  image: `${images}/cabecera-2.svg`,
+  title: 'Tecnología para el trabajo diario',
+  description: 'Tres áreas de trabajo para entender tus procesos, diseñar una respuesta y acompañar su desarrollo.',
+  page: 'Servicios',
 }
 
-export const whatWeDo = {
-  title: 'What We do',
-  work: [
-    {
-      image: '/assets/images/pic1.jpg',
-      title: 'Interior Design',
-      serial: '01'
-    },
-    {
-      image: '/assets/images/pic2.jpg',
-      title: 'Architectur',
-      serial: '02'
-    },
-    {
-      image: '/assets/images/pic3.jpg',
-      title: 'Floor Plan',
-      serial: '03'
-    }
-  ],
-  subtitle: '',
-  description: ''
-}
+export const whatWeDo = { title: 'Servicios', work, subtitle: '', description: '' }
 
 export const services = {
-  title: 'Services',
+  title: 'Alcance de trabajo',
   services: [
     {
-      title: 'Architecture',
-      description: 'We combine Interior and Exterior Design services and often provide them as a single solution. It helps us...',
-      serial: '01'
+      serial: '01',
+      title: 'Del alcance al sistema',
+      description: 'Definimos usuarios, permisos y tareas. Diseñamos las pantallas, desarrollamos el sistema y documentamos su uso.',
     },
     {
-      title: 'Planning',
-      description: 'Landscape plans for drainage problems may also entail planting beds away from the home’s foundation.',
-      serial: '02'
+      serial: '02',
+      title: 'Entradas, reglas y excepciones',
+      description: 'Identificamos pasos repetitivos, definimos reglas y dejamos un registro de las excepciones para que tu equipo pueda revisarlas.',
     },
     {
-      title: 'Exterior',
-      description: 'We offer comprehensive Architectural Engineering Services including Interior design, Master planning...',
-      serial: '03'
+      serial: '03',
+      title: 'Diagnóstico y prioridades',
+      description: 'Revisamos dependencias y riesgos. Entregamos un plan ordenado por impacto, esfuerzo y continuidad de la operación.',
     },
     {
-      title: 'Decoration',
-      description: 'We provide a range of architectural 3D modeling services to our customers to aid the design, planning...',
-      serial: '04'
+      serial: '04',
+      title: 'Gestión de pedidos',
+      description: 'Reúne ventas y operaciones en un solo flujo. Cada pedido conserva su responsable, estado y fecha de entrega.',
     },
     {
-      title: 'Interior Planing',
-      description: 'Project management is the process by which our team plans and executes your project. We will develop...',
-      serial: '05'
+      serial: '05',
+      title: 'Aprobación de compras',
+      description: 'Define quién autoriza cada compra según el importe. El equipo puede consultar el estado y el motivo de cada decisión.',
     },
     {
-      title: 'Style Selection',
-      description: 'Our team also provides consultations on all architectural issues, even if you need specific info about working...',
-      serial: '06'
-    }
-  ]
+      serial: '06',
+      title: 'Reportes de gestión',
+      description: 'Consolida datos de distintas áreas y revisa los indicadores sin preparar un archivo nuevo cada semana.',
+    },
+  ],
 }
 
-export const specializations = [
+/** Qué conviene preparar antes de conversar. */
+export const prepare = [
   {
-    image: '/assets/images/services/service-projects/1.jpg',
+    image: `${images}/arte-cuadrado-1.svg`,
     serial: '01',
-    icon: 'flaticon-sketch',
-    title: 'Smartly Execute',
-    description: 'Our team also provides consultations on all architectural issues, even if you need.'
+    icon: 'fa fa-cogs',
+    title: 'El proceso',
+    description: 'El proceso que se quiere mejorar.',
   },
   {
-    image: '/assets/images/services/service-projects/2.jpg',
+    image: `${images}/arte-cuadrado-2.svg`,
     serial: '02',
-    icon: 'flaticon-stairs',
-    title: 'Perfect Design',
-    description: 'We combine Interior and Exterior Design services and often provide them as a single solution.'
+    icon: 'fa fa-users',
+    title: 'Las personas',
+    description: 'Quién lo utiliza y qué herramientas usa hoy.',
   },
   {
-    image: '/assets/images/services/service-projects/3.jpg',
+    image: `${images}/arte-cuadrado-3.svg`,
     serial: '03',
-    icon: 'flaticon-window',
-    title: 'Carefully planned',
-    description: 'Landscape plans for drainage problems may also entail planting beds away'
-  }
+    icon: 'fa fa-flag-checkered',
+    title: 'El resultado',
+    description: 'El resultado que se espera y para cuándo.',
+  },
 ]
 
-export const clients = [
-  '/assets/images/client-logo/1.png',
-  '/assets/images/client-logo/2.png',
-  '/assets/images/client-logo/3.png',
-  '/assets/images/client-logo/4.png',
-  '/assets/images/client-logo/5.png',
-  '/assets/images/client-logo/6.png'
-]
+export const included = scope
